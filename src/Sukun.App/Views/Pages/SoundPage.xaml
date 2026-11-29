@@ -1,0 +1,132 @@
+﻿<UserControl x:Class="Sukun.App.Views.Pages.SoundPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization">
+
+    <StackPanel>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr sound.chimes}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="680"
+                           Text="{loc:Tr sound.chimesBody}" />
+
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr sound.soundCues}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr sound.soundCuesSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="SoundSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{loc:Tr sound.theme}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="ThemeBox" Grid.Column="1" Style="{StaticResource Combo}" Width="170"
+                              SelectionChanged="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,12,0,0">
+                    <TextBlock Text="{loc:Tr sound.volume}" Style="{StaticResource Text.BodyStrong}" />
+                    <TextBlock x:Name="VolumeLabel" Style="{StaticResource Text.BodyStrong}" HorizontalAlignment="Right"
+                               Foreground="{DynamicResource Brush.Accent}" />
+                </Grid>
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Slider x:Name="VolumeSlider" Style="{StaticResource Slider.Calm}" Minimum="0" Maximum="1"
+                            SmallChange="0.05" LargeChange="0.1" ValueChanged="OnVolumeChanged" />
+                    <Button Grid.Column="1" Content="{loc:Tr common.preview}" Style="{StaticResource Button.Secondary}"
+                            Padding="14,6" FontSize="12" Margin="14,0,0,0" Click="OnPreviewClick" />
+                </Grid>
+
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr sound.quiet}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr sound.quietSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="MuteSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr sound.breathPacing}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="680"
+                           Text="{loc:Tr sound.breathBody}" />
+
+                <Grid Margin="0,16,0,0">
+                    <TextBlock Text="{loc:Tr sound.cadence}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="CadenceBox" Style="{StaticResource Combo}" Width="240"
+                              HorizontalAlignment="Right" SelectionChanged="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr sound.calmTimer}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr sound.calmTimerSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="CalmSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr sound.spokenCues}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr sound.spokenCuesSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="VoiceSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr sound.livePreviews}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="680"
+                           Text="{loc:Tr sound.livePreviewsBody}" />
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button AutomationProperties.AutomationId="PreviewStretchHud" Content="{loc:Tr sound.previewStretch}"
+                            Style="{StaticResource Button.Secondary}" Padding="14,7" Click="OnPreviewStretchHudClick" />
+                    <Button AutomationProperties.AutomationId="PreviewEyeHud" Content="{loc:Tr sound.previewEye}"
+                            Style="{StaticResource Button.Ghost}" BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1" Margin="8,0,0,0" Padding="14,7" Click="OnPreviewEyeHudClick" />
+                    <Button AutomationProperties.AutomationId="PreviewPrayerHud" Content="{loc:Tr sound.previewPrayer}"
+                            Style="{StaticResource Button.Ghost}" BorderBrush="{DynamicResource Brush.Border}"
+                            BorderThickness="1" Margin="8,0,0,0" Padding="14,7" Click="OnPreviewPrayerHudClick" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr sound.adaptiveEyebrow}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="680"
+                           Text="{loc:Tr sound.adaptiveBody}" />
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr sound.adaptTo}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr sound.adaptToSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="AdaptSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+                <TextBlock x:Name="AdaptSummary" Style="{StaticResource Text.Caption}" Margin="0,12,0,0"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

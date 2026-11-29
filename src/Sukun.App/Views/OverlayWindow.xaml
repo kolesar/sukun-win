@@ -1,0 +1,195 @@
+﻿<Window x:Class="Sukun.App.Views.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization"
+        xmlns:ui="clr-namespace:Sukun.App.UI"
+        xmlns:controls="clr-namespace:Sukun.App.Controls"
+        Title="{loc:Tr window.break}"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        ShowActivated="True"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <ui:NullOrEmptyToVisibilityConverter x:Key="TextToVisibility" />
+    </Window.Resources>
+
+    <Grid>
+        <!-- Calm full-screen wash -->
+        <Rectangle Fill="{DynamicResource Brush.OverlayWash}" />
+        <Rectangle Opacity="0.5">
+            <Rectangle.Fill>
+                <RadialGradientBrush Center="0.5,0.45" GradientOrigin="0.5,0.45" RadiusX="0.75" RadiusY="0.75">
+                    <GradientStop Offset="0" Color="#00101817" />
+                    <GradientStop Offset="1" Color="#66101817" />
+                </RadialGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Border Width="900" MaxHeight="780"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                CornerRadius="16"
+                Background="{DynamicResource Brush.Glass}"
+                BorderBrush="{DynamicResource Brush.GlassBorder}"
+                BorderThickness="1">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="60" ShadowDepth="18" Opacity="0.5" Color="#000000" />
+            </Border.Effect>
+
+            <Grid Margin="40,32,40,32">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Eyebrow}" Style="{StaticResource Text.Eyebrow}"
+                                   Foreground="{DynamicResource Brush.Accent}" VerticalAlignment="Center" />
+                        <TextBlock Text="  ·  " Style="{StaticResource Text.Eyebrow}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding PhaseCounter}" Style="{StaticResource Text.Eyebrow}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="  ·  " Style="{StaticResource Text.Eyebrow}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding DurationText}" Style="{StaticResource Text.Eyebrow}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Style="{StaticResource Button.Icon}" Click="OnSkipClick"
+                            AutomationProperties.Name="Skip break" ToolTip="{loc:Tr tooltip.skipEsc}">
+                        <TextBlock Text="&#xE711;" FontFamily="{StaticResource Font.Icons}" FontSize="12" />
+                    </Button>
+                </Grid>
+
+                <!-- Exercise identity -->
+                <StackPanel Grid.Row="1" Margin="0,18,0,0">
+                    <TextBlock Text="{Binding ExerciseName}" Style="{StaticResource Text.H1}" FontSize="27" />
+                    <TextBlock Text="{Binding RegionText}" Style="{StaticResource Text.Caption}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- Main stage -->
+                <Grid Grid.Row="2" Margin="0,18,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,28,0">
+                        <Border Height="170" CornerRadius="12" Margin="0,0,0,10"
+                                Background="{DynamicResource Brush.CardSubtle}" ClipToBounds="True"
+                                Visibility="{Binding HasExerciseMotion, Converter={StaticResource BoolToVisibility}}">
+                            <controls:ExerciseAnimation ExerciseId="{Binding Exercise.Id}"
+                                                        PhaseId="{Binding CurrentPhaseId}"
+                                                        Progress="{Binding PhaseProgress}"
+                                                        AutomationProperties.Name="{Binding PhaseHeadline}" />
+                        </Border>
+                        <Border Style="{StaticResource Pill}" HorizontalAlignment="Left"
+                                Visibility="{Binding HasSideBadge, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="{Binding SideBadge}" FontSize="12"
+                                       Foreground="{DynamicResource Brush.AccentText}" FontWeight="SemiBold" />
+                        </Border>
+
+                        <TextBlock Text="{Binding PhaseHeadline}" Margin="0,12,0,0"
+                                   FontFamily="{DynamicResource Font.Display}" FontSize="31" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource Brush.TextPrimary}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding PhaseCue}" Style="{StaticResource Text.Body}" FontSize="16"
+                                   Margin="0,12,0,0" MaxWidth="470" Foreground="{DynamicResource Brush.TextSecondary}" />
+
+                        <TextBlock Text="{Binding PhaseRemainingText}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,10,0,0" Foreground="{DynamicResource Brush.Accent}" />
+                        <TextBlock Text="{Binding NextHint}" Style="{StaticResource Text.Caption}" Margin="0,12,0,0" />
+                    </StackPanel>
+
+                    <!-- Breath pacer + optional Dhikr -->
+                    <StackPanel Grid.Column="1" Width="286">
+                        <Grid Width="286" Height="286">
+                            <Ellipse Width="286" Height="286" Fill="{DynamicResource Brush.AccentSoft}" Opacity="0.35">
+                                <Ellipse.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding BreathScale}" ScaleY="{Binding BreathScale}" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Ellipse Width="200" Height="200" Fill="{DynamicResource Brush.AccentSoft}" Opacity="0.55">
+                                <Ellipse.RenderTransform>
+                                    <ScaleTransform ScaleX="{Binding BreathScale}" ScaleY="{Binding BreathScale}" />
+                                </Ellipse.RenderTransform>
+                            </Ellipse>
+                            <controls:RingGauge Width="286" Height="286" Thickness="3"
+                                                Value="{Binding PhaseProgress}"
+                                                TrackBrush="{DynamicResource Brush.ChartTrack}"
+                                                ProgressBrush="{DynamicResource Brush.Accent}" />
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="{Binding BreathLabel}" Style="{StaticResource Text.Caption}"
+                                           HorizontalAlignment="Center" Foreground="{DynamicResource Brush.TextSecondary}" />
+                                <TextBlock Text="{Binding RemainingText}" HorizontalAlignment="Center"
+                                           FontFamily="{DynamicResource Font.Display}" FontSize="30" FontWeight="Light"
+                                           Foreground="{DynamicResource Brush.TextPrimary}" Margin="0,4,0,0" />
+                                <TextBlock Text="{loc:Tr overlay.remaining}" Style="{StaticResource Text.Caption}" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Margin="0,14,0,0" CornerRadius="8" Padding="16,14"
+                                Background="{DynamicResource Brush.WarmSoft}"
+                                Visibility="{Binding ShowDhikr, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding DhikrArabic}" FontSize="24" TextAlignment="Center"
+                                           Foreground="{DynamicResource Brush.Warm}" FontFamily="Segoe UI"
+                                           TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding DhikrTransliteration}" FontSize="12" FontStyle="Italic"
+                                           Visibility="{Binding ShowDhikrTransliteration, Converter={StaticResource BoolToVisibility}}"
+                                           TextAlignment="Center" Margin="0,6,0,0"
+                                           Foreground="{DynamicResource Brush.TextSecondary}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding DhikrMeaning}" FontSize="12" TextAlignment="Center"
+                                           Visibility="{Binding ShowDhikrMeaning, Converter={StaticResource BoolToVisibility}}"
+                                           Margin="0,6,0,0" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource Brush.TextSecondary}" />
+                                <TextBlock Text="{Binding DhikrBreathCue}" FontSize="12" TextAlignment="Center"
+                                           Visibility="{Binding ShowDhikrBreathCue, Converter={StaticResource BoolToVisibility}}"
+                                           Margin="0,6,0,0" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource Brush.TextTertiary}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Footer -->
+                <Grid Grid.Row="3" Margin="0,14,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <controls:LinearMeter Height="4" Value="{Binding OverallProgress}"
+                                          TrackBrush="{DynamicResource Brush.ChartTrack}"
+                                          ProgressBrush="{DynamicResource Brush.Accent}" />
+
+                    <Grid Grid.Row="1" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="{Binding PausedLabel}" Style="{StaticResource Button.Secondary}"
+                                Padding="18,8" Click="OnPauseClick" />
+                        <Button Grid.Column="1" Content="{loc:Tr overlay.skipBreak}" Style="{StaticResource Button.Ghost}"
+                                Padding="14,8" Margin="8,0,0,0" Click="OnSkipClick" />
+                        <TextBlock Grid.Column="3" Text="{Binding EvidenceTag}" Style="{StaticResource Text.Caption}"
+                                   VerticalAlignment="Center" MaxWidth="360" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding EvidenceTag}" />
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

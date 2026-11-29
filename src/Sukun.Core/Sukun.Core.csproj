@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Sukun.Core</RootNamespace>
+    <AssemblyName>Sukun.Core</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Explicit LogicalName: the default naming treats "strings.en.json" as a satellite culture
+         resource and strips "en", colliding every language at one name. -->
+    <EmbeddedResource Include="Localization\strings.*.json"
+                      LogicalName="Sukun.Core.Localization.%(Filename)%(Extension)"
+                      WithCulture="false" />
+  </ItemGroup>
+</Project>

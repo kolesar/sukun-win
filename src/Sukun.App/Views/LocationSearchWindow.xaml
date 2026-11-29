@@ -1,0 +1,107 @@
+﻿<Window x:Class="Sukun.App.Views.LocationSearchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization"
+        Title="{loc:Tr window.location}"
+        Width="600"
+        Height="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource Brush.Background}"
+        ShowInTaskbar="False">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="{loc:Tr dialogs.locationTitle}" Style="{StaticResource Text.H1}" FontSize="22" />
+            <TextBlock Text="{loc:Tr dialogs.locationBody}"
+                       Style="{StaticResource Text.Body}" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="QueryBox" Style="{StaticResource Input}" KeyDown="OnQueryKeyDown" />
+            <Button x:Name="SearchButton" Grid.Column="1" Content="{loc:Tr common.search}" Style="{StaticResource Button.Primary}"
+                    Margin="8,0,0,0" Padding="18,8" Click="OnSearchClick" />
+        </Grid>
+
+        <Border Grid.Row="2" Style="{StaticResource Card.Subtle}" Margin="0,14,0,0" Padding="6">
+            <Grid>
+                <ListBox x:Name="ResultList" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="OnSelectionChanged">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="10,8" />
+                            <Setter Property="Margin" Value="0,1" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.TextPrimary}" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Root" CornerRadius="8" Background="Transparent"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Root" Property="Background"
+                                                        Value="{DynamicResource Brush.CardHover}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Root" Property="Background"
+                                                        Value="{DynamicResource Brush.AccentSoft}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="12"
+                                               Foreground="{DynamicResource Brush.TextSecondary}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Border Grid.Column="1" Style="{StaticResource Pill}" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SourceLabel}" FontSize="12"
+                                               Foreground="{DynamicResource Brush.Accent}" />
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock x:Name="StatusText" Text="{loc:Tr dialogs.locationHint}"
+                           Style="{StaticResource Text.Caption}" Margin="14" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock x:Name="SelectedText" Style="{StaticResource Text.Caption}" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{loc:Tr common.cancel}" Style="{StaticResource Button.Ghost}" Padding="16,8" Click="OnCancel" />
+                <Button x:Name="UseButton" Content="{loc:Tr dialogs.locationUse}" Style="{StaticResource Button.Primary}"
+                        Margin="8,0,0,0" Padding="16,8" IsEnabled="False" Click="OnUse" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

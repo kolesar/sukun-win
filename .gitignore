@@ -1,0 +1,21 @@
+﻿# Windows build output and local installers
+**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test and diagnostic output
+TestResults/
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local .NET toolchain/packages downloaded by bootstrap-dotnet.ps1
+.tools/

@@ -1,0 +1,282 @@
+﻿<UserControl x:Class="Sukun.App.Views.Pages.GeneralPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization">
+
+    <StackPanel>
+        <!-- Reminders -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.reminders}" Style="{StaticResource Text.Eyebrow}" />
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.gentle}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.gentleSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="EnabledSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.weekdays}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.weekdaysSub}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="WeekdaysSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.respectHours}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.respectHoursSub}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="WorkHoursSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{loc:Tr general.workWindow}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="StartHourBox" Grid.Column="1" Style="{StaticResource Combo}" Width="96"
+                              Margin="14,0,0,0" SelectionChanged="OnSettingChanged" />
+                    <TextBlock Grid.Column="2" Text="{loc:Tr general.to}" Style="{StaticResource Text.Caption}" Margin="10,0"
+                               VerticalAlignment="Center" />
+                    <ComboBox x:Name="EndHourBox" Grid.Column="3" Style="{StaticResource Combo}" Width="96"
+                              HorizontalAlignment="Left" SelectionChanged="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Pacing -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.pacing}" Style="{StaticResource Text.Eyebrow}" />
+
+                <Grid Margin="0,14,0,0">
+                    <TextBlock Text="{loc:Tr general.interval}" Style="{StaticResource Text.BodyStrong}" />
+                    <TextBlock x:Name="IntervalLabel" Style="{StaticResource Text.BodyStrong}"
+                               HorizontalAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                </Grid>
+                <Slider x:Name="IntervalSlider" Style="{StaticResource Slider.Calm}" Minimum="5" Maximum="90"
+                        TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,6,0,0"
+                        ValueChanged="OnSliderChanged" />
+                <TextBlock Text="{loc:Tr general.intervalSub}"
+                           Style="{StaticResource Text.Caption}" Margin="0,4,0,0" />
+
+                <Grid Margin="0,18,0,0">
+                    <TextBlock Text="{loc:Tr general.sittingCap}" Style="{StaticResource Text.BodyStrong}" />
+                    <TextBlock x:Name="SittingCapLabel" Style="{StaticResource Text.BodyStrong}"
+                               HorizontalAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                </Grid>
+                <Slider x:Name="SittingCapSlider" Style="{StaticResource Slider.Calm}" Minimum="30" Maximum="240"
+                        TickFrequency="15" IsSnapToTickEnabled="True" Margin="0,6,0,0"
+                        ValueChanged="OnSliderChanged" />
+                <TextBlock Text="{loc:Tr general.sittingCapSub}"
+                           Style="{StaticResource Text.Caption}" Margin="0,4,0,0" />
+
+                <Grid Margin="0,18,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.eyeResets}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.eyeResetsSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="EyeSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+                <Grid Margin="0,12,0,0">
+                    <TextBlock Text="{loc:Tr general.eyeInterval}" Style="{StaticResource Text.BodyStrong}" />
+                    <TextBlock x:Name="EyeLabel" Style="{StaticResource Text.BodyStrong}"
+                               HorizontalAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                </Grid>
+                <Slider x:Name="EyeSlider" Style="{StaticResource Slider.Calm}" Minimum="10" Maximum="60"
+                        TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,6,0,0"
+                        ValueChanged="OnSliderChanged" />
+            </StackPanel>
+        </Border>
+
+        <!-- Flow & delivery -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.flow}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0"
+                           Text="{loc:Tr general.flowBody}" />
+
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.softHud}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.softHudSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="NudgeFirstSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,16,0,0">
+                    <TextBlock Text="{loc:Tr general.escalateAfter}" Style="{StaticResource Text.BodyStrong}" />
+                    <TextBlock x:Name="EscalateLabel" Style="{StaticResource Text.BodyStrong}"
+                               HorizontalAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                </Grid>
+                <Slider x:Name="EscalateSlider" Style="{StaticResource Slider.Calm}" Minimum="10" Maximum="90"
+                        TickFrequency="5" IsSnapToTickEnabled="True" Margin="0,6,0,0"
+                        ValueChanged="OnSliderChanged" />
+                <Grid Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.takeover}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.takeoverSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="AutoEscalateSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Windows integration -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.windows}" Style="{StaticResource Text.Eyebrow}" />
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.launchAtLogin}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.launchAtLoginSub}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="AutostartSwitch" Style="{StaticResource Switch}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                                  Checked="OnAutostartChanged" Unchecked="OnAutostartChanged" />
+                </Grid>
+
+                <Grid Margin="0,16,0,0">
+                    <TextBlock Text="{loc:Tr sound.theme}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="ThemeBox" Style="{StaticResource Combo}" Width="150"
+                              HorizontalAlignment="Right" SelectionChanged="OnThemeChanged" />
+                </Grid>
+
+                <Grid Margin="0,16,0,0">
+                    <TextBlock Text="{loc:Tr prayerPage.language}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="LanguageBox" Style="{StaticResource Combo}" Width="220"
+                              HorizontalAlignment="Right" AutomationProperties.AutomationId="LanguageBox"
+                              SelectionChanged="OnLanguageChanged" />
+                </Grid>
+                <TextBlock x:Name="LanguageNote" Style="{StaticResource Text.Caption}" Margin="0,4,0,0"
+                           TextWrapping="Wrap" />
+
+                <Grid Margin="0,16,0,0">
+                    <TextBlock Text="{loc:Tr general.shortcut}" Style="{StaticResource Text.BodyStrong}" VerticalAlignment="Center" />
+                    <Border Style="{StaticResource Pill}" HorizontalAlignment="Right">
+                        <TextBlock Text="Ctrl + Alt + B" FontSize="12" Foreground="{DynamicResource Brush.Accent}" />
+                    </Border>
+                </Grid>
+
+                <TextBlock Style="{StaticResource Text.Caption}" Margin="0,12,0,0" TextWrapping="Wrap"
+                           Text="{loc:Tr general.privacyNote}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Coach -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.coach}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="700"
+                           Text="{loc:Tr general.coachBody}" />
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.useLlm}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr general.useLlmSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="CoachSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Width="190">
+                        <TextBlock Text="{loc:Tr prayerPage.provider}" Style="{StaticResource Text.Caption}" />
+                        <ComboBox x:Name="CoachProviderBox" Style="{StaticResource Combo}"
+                                  SelectionChanged="OnCoachProviderChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                        <TextBlock Text="{loc:Tr general.endpoint}" Style="{StaticResource Text.Caption}" />
+                        <TextBox x:Name="CoachEndpointBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr general.model}" Style="{StaticResource Text.Caption}" />
+                        <TextBox x:Name="CoachModelBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                        <TextBlock Text="{loc:Tr general.apiKey}" Style="{StaticResource Text.Caption}" />
+                        <TextBox x:Name="CoachKeyBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="CoachAiStatus" Style="{StaticResource Text.Caption}"
+                               TextWrapping="Wrap" MaxWidth="620" VerticalAlignment="Center" />
+                    <Button x:Name="DetectAiButton" Grid.Column="1" Content="{loc:Tr general.detectAi}"
+                            Style="{StaticResource Button.Secondary}" Padding="12,7" Margin="12,0,0,0"
+                            Click="OnDetectAiClick" />
+                </Grid>
+                <Grid Margin="0,12,0,0">
+                    <TextBlock Text="{loc:Tr general.coachNote}"
+                               Style="{StaticResource Text.Caption}" VerticalAlignment="Center" />
+                </Grid>
+                <TextBox x:Name="CoachNoteBox" Style="{StaticResource Input}" Margin="0,4,0,0"
+                         LostFocus="OnSettingChanged" />
+            </StackPanel>
+        </Border>
+
+        <!-- Data -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr general.data}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock x:Name="DataPathText" Style="{StaticResource Text.Caption}" Margin="0,8,0,0"
+                           TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="{loc:Tr general.openFolder}" Style="{StaticResource Button.Secondary}" Click="OnOpenDataClick"
+                            Padding="14,7" />
+                    <Button Content="{loc:Tr general.replay}" Style="{StaticResource Button.Ghost}"
+                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
+                            Margin="8,0,0,0" Padding="14,7" Click="OnReplayOnboardingClick" />
+                    <Button Content="{loc:Tr general.resetToday}" Style="{StaticResource Button.Ghost}"
+                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
+                            Margin="8,0,0,0" Padding="14,7" Click="OnResetTodayClick" />
+                    <Button Content="{loc:Tr general.deleteHistory}" Style="{StaticResource Button.Danger}" Margin="8,0,0,0"
+                            Padding="14,7" Click="OnDeleteHistoryClick" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

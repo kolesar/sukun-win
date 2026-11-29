@@ -1,0 +1,336 @@
+﻿<UserControl x:Class="Sukun.App.Views.Pages.PrayerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization">
+
+    <StackPanel>
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr nav.prayerFirst}" Style="{StaticResource Text.Eyebrow}"
+                               Foreground="{DynamicResource Brush.Warm}" />
+                    <TextBlock Text="{loc:Tr prayerPage.heading}" Style="{StaticResource Text.H2}"
+                               Margin="0,6,0,0" />
+                    <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="620"
+                               Text="{loc:Tr prayerPage.body}" />
+                </StackPanel>
+                <ToggleButton x:Name="PrayerSwitch" Grid.Column="1" Style="{StaticResource Switch}"
+                              VerticalAlignment="Top" Margin="20,6,0,0"
+                              Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+            </Grid>
+        </Border>
+
+        <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Provider configuration -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,7,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr prayerPage.sourceLocation}" Style="{StaticResource Text.Eyebrow}" />
+
+                    <TextBlock Text="{loc:Tr prayerPage.provider}" Style="{StaticResource Text.Caption}" Margin="0,12,0,4" />
+                    <ComboBox x:Name="SourceBox" Style="{StaticResource Combo}" SelectionChanged="OnComboChanged" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr prayerPage.locationLabel}" Style="{StaticResource Text.Caption}" />
+                            <TextBox x:Name="LocationNameBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr prayerPage.locationId}" Style="{StaticResource Text.Caption}" />
+                            <TextBox x:Name="LocationIdBox" Style="{StaticResource Input}" Width="110"
+                                     LostFocus="OnSettingChanged" />
+                        </StackPanel>
+                        <Button x:Name="FindLocationButton" Grid.Column="2" Content="{loc:Tr prayerPage.find}" Style="{StaticResource Button.Secondary}"
+                                VerticalAlignment="Bottom" Margin="8,0,0,4" Padding="12,7" Click="OnFindLocationClick" />
+                    </Grid>
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr prayerPage.latitude}" Style="{StaticResource Text.Caption}" />
+                            <TextBox x:Name="LatitudeBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr prayerPage.longitude}" Style="{StaticResource Text.Caption}" />
+                            <TextBox x:Name="LongitudeBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="{loc:Tr prayerPage.timeZone}" Style="{StaticResource Text.Caption}"
+                               Margin="0,12,0,4" />
+                    <TextBox x:Name="TimeZoneBox" Style="{StaticResource Input}" LostFocus="OnSettingChanged" />
+
+                    <TextBlock Text="{loc:Tr prayerPage.method}" Style="{StaticResource Text.Caption}" Margin="0,12,0,4" />
+                    <ComboBox x:Name="MethodBox" Style="{StaticResource Combo}" SelectionChanged="OnComboChanged" />
+
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="{loc:Tr prayerPage.asrSchool}" Style="{StaticResource Text.Caption}" />
+                            <ComboBox x:Name="AsrBox" Style="{StaticResource Combo}" SelectionChanged="OnComboChanged" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="{loc:Tr prayerPage.highLatitude}" Style="{StaticResource Text.Caption}" />
+                            <ComboBox x:Name="HighLatBox" Style="{StaticResource Combo}" SelectionChanged="OnComboChanged" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Content="{loc:Tr prayerPage.refreshTimes}" Style="{StaticResource Button.Secondary}" Padding="14,7"
+                                Click="OnRefreshClick" />
+                        <TextBlock x:Name="StatusText" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                                   Margin="12,0,0,0" TextWrapping="Wrap" MaxWidth="280" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Today -->
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="7,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Tr overview.today}" Style="{StaticResource Text.Eyebrow}" />
+                    <ItemsControl x:Name="PrayerList" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Font.Icons}"
+                                               FontSize="13" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Brush.Warm}" Width="22" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Style="{StaticResource Text.BodyStrong}"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="2" Text="{Binding TimeText}" Style="{StaticResource Text.BodyStrong}"
+                                               FontSize="13" VerticalAlignment="Center" Margin="10,0"
+                                               Foreground="{DynamicResource Brush.Warm}" />
+                                    <Button Grid.Column="3" Content="{loc:Tr common.mark}" Style="{StaticResource Button.Ghost}"
+                                            FontSize="12" Padding="8,4" BorderBrush="{DynamicResource Brush.Border}"
+                                            BorderThickness="1"
+                                            Command="{Binding DataContext.MarkPrayedCommand,
+                                                RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding PrayerLocation}" Style="{StaticResource Text.Caption}" Margin="0,10,0,0" />
+                    <TextBlock Text="{Binding PrayerCountdown}" Style="{StaticResource Text.Caption}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Custom per-prayer scheduling -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr prayerPage.customTitle}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Text="{loc:Tr prayerPage.customBody}" Style="{StaticResource Text.Body}"
+                           Margin="0,6,0,0" MaxWidth="900" TextWrapping="Wrap" />
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.customPrayer}" Style="{StaticResource Text.Caption}" />
+                        <ComboBox x:Name="CustomPrayerBox" Style="{StaticResource Combo}"
+                                  SelectionChanged="OnCustomPrayerChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                        <TextBlock Text="{loc:Tr prayerPage.customRule}" Style="{StaticResource Text.Caption}" />
+                        <ComboBox x:Name="CustomModeBox" Style="{StaticResource Combo}"
+                                  SelectionChanged="OnCustomModeChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <TextBlock Text="{loc:Tr prayerPage.customPresets}" Style="{StaticResource Text.Caption}"
+                               VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Button Content="{loc:Tr prayerPreset.bosnianJamaat}" Style="{StaticResource Button.Secondary}"
+                            Padding="10,6" FontSize="11" Click="OnApplyPresetClick" Tag="bosnianJamaat" />
+                    <Button Content="{loc:Tr prayerPreset.standardOfficial}" Style="{StaticResource Button.Ghost}"
+                            Padding="10,6" FontSize="11" Margin="8,0,0,0" Click="OnApplyPresetClick"
+                            Tag="standardOfficial" />
+                </StackPanel>
+
+                <Grid x:Name="SeasonalPanel" Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.customSummer}" Style="{StaticResource Text.Caption}" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="SummerTimeBox" Style="{StaticResource Input}" Width="92" MaxLength="5"
+                                     LostFocus="OnCustomTimeLostFocus" KeyDown="OnCustomTimeKeyDown" />
+                            <TextBlock Text="HH:mm" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                                       Margin="8,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                        <TextBlock Text="{loc:Tr prayerPage.customWinter}" Style="{StaticResource Text.Caption}" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="WinterTimeBox" Style="{StaticResource Input}" Width="92" MaxLength="5"
+                                     LostFocus="OnCustomTimeLostFocus" KeyDown="OnCustomTimeKeyDown" />
+                            <TextBlock Text="HH:mm" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                                       Margin="8,0,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="WinterHintText" Text="{loc:Tr prayerPage.customWinterHint}"
+                           Style="{StaticResource Text.Caption}" Margin="0,6,0,0" />
+
+                <StackPanel x:Name="BeforeSunrisePanel" Orientation="Horizontal" Margin="0,14,0,0">
+                    <TextBlock Text="{loc:Tr prayerPage.customBeforeSunrise}" Style="{StaticResource Text.Caption}"
+                               VerticalAlignment="Center" />
+                    <TextBox x:Name="BeforeSunriseBox" Style="{StaticResource Input}" Width="82" MaxLength="3"
+                             Margin="12,0,0,0" LostFocus="OnCustomMinutesLostFocus" KeyDown="OnCustomTimeKeyDown" />
+                    <TextBlock Text="{loc:Tr prayerPage.minutesShort}" Style="{StaticResource Text.Caption}"
+                               VerticalAlignment="Center" Margin="8,0,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="OffsetPanel" Orientation="Horizontal" Margin="0,14,0,0">
+                    <TextBlock Text="{loc:Tr prayerRule.offsetMinutes}" Style="{StaticResource Text.Caption}"
+                               VerticalAlignment="Center" />
+                    <TextBox x:Name="OffsetBox" Style="{StaticResource Input}" Width="82" MaxLength="3"
+                             Margin="12,0,0,0" LostFocus="OnCustomOffsetLostFocus" KeyDown="OnCustomTimeKeyDown" />
+                </StackPanel>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel x:Name="ClampPanel">
+                        <StackPanel Orientation="Horizontal">
+                            <ToggleButton x:Name="ClampSwitch" Style="{StaticResource Switch}"
+                                          Checked="OnCustomToggleChanged" Unchecked="OnCustomToggleChanged" />
+                            <TextBlock Text="{loc:Tr prayerPage.customClamp}" Style="{StaticResource Text.BodyStrong}"
+                                       VerticalAlignment="Center" Margin="10,0,0,0" />
+                        </StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.customClampHint}" Style="{StaticResource Text.Caption}"
+                                   Margin="0,4,0,0" TextWrapping="Wrap" MaxWidth="620" />
+                    </StackPanel>
+                    <Button Content="{loc:Tr prayerPage.customApply}" Style="{StaticResource Button.Primary}"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Padding="16,8"
+                            Click="OnApplyCustomRule" />
+                </Grid>
+
+                <TextBlock x:Name="CustomSummary" Style="{StaticResource Text.Caption}"
+                           Foreground="{DynamicResource Brush.Accent}" Margin="0,10,0,0" />
+                <TextBlock x:Name="CustomError" Style="{StaticResource Text.Caption}"
+                           Foreground="{DynamicResource Brush.Danger}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+        <!-- Alerts -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr prayerPage.alerts}" Style="{StaticResource Text.Eyebrow}" />
+
+                <Grid Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.preReminder}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr prayerPage.preReminderSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Slider x:Name="PreReminderSlider" Style="{StaticResource Slider.Calm}" Width="140" Minimum="0"
+                                Maximum="45" TickFrequency="5" IsSnapToTickEnabled="True"
+                                ValueChanged="OnSliderChanged" />
+                        <TextBlock x:Name="PreReminderLabel" Style="{StaticResource Text.BodyStrong}" Width="62"
+                                   TextAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.urgent}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr prayerPage.urgentSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Slider x:Name="UrgentSlider" Style="{StaticResource Slider.Calm}" Width="140" Minimum="5"
+                                Maximum="40" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="OnSliderChanged" />
+                        <TextBlock x:Name="UrgentLabel" Style="{StaticResource Text.BodyStrong}" Width="62"
+                                   TextAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.defer}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr prayerPage.deferSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Slider x:Name="DeferSlider" Style="{StaticResource Slider.Calm}" Width="140" Minimum="0"
+                                Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="OnSliderChanged" />
+                        <TextBlock x:Name="DeferLabel" Style="{StaticResource Text.BodyStrong}" Width="62"
+                                   TextAlignment="Right" Foreground="{DynamicResource Brush.Accent}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.adaptive}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr prayerPage.adaptiveSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="AdaptiveSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.chime}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr prayerPage.chimeSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="ChimeSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Dhikr -->
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr prayerPage.dhikrTitle}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="680"
+                           Text="{loc:Tr prayerPage.dhikrBody}" />
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr prayerPage.showDhikr}" Style="{StaticResource Text.BodyStrong}" />
+                    </StackPanel>
+                    <ToggleButton x:Name="DhikrSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <StackPanel Margin="0,14,0,0">
+                    <TextBlock Text="{loc:Tr prayerPage.rotation}" Style="{StaticResource Text.Caption}" />
+                    <ComboBox x:Name="DhikrRotationBox" Style="{StaticResource Combo}" Width="320"
+                              HorizontalAlignment="Left" SelectionChanged="OnComboChanged" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

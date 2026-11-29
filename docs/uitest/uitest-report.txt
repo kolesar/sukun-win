@@ -1,0 +1,49 @@
+Sukun UI test report
+========================================================================
+PASS  Onboarding opens on the welcome step
+PASS  Continue exposes the rhythm step
+PASS  Interval, sitting cap and work hours accept input
+PASS  Continue exposes the Prayer First step
+PASS  Prayer First toggle and provider picker work
+PASS  Start Sukun completes onboarding and opens the popover
+PASS  Off-schedule hours keep reminders quiet
+PASS  Leaving the schedule guard resumes the countdown
+PASS  Tray activation shows the popover with a live countdown
+PASS  Pause and resume from the popover
+PASS  Snooze 15 minutes schedules a pause
+PASS  Take a calm break opens the full-screen overlay
+PASS  Overlay pause/resume changes the control label
+PASS  Skip closes the overlay and records the skip
+PASS  Dashboard opens from the popover footer
+PASS  Every dashboard page renders from the sidebar
+PASS  Theme toggle switches to the light palette and back
+PASS  General page reflects the onboarding choices
+PASS  Disabling reminders turns the engine off-duty
+PASS  Changing the interval slider persists a new cadence
+PASS  Replay the welcome tour reopens onboarding and can be dismissed
+PASS  Stretch HUD preview shows a non-activating reminder
+PASS  Start now on the HUD opens the guided overlay
+PASS  Snooze from the HUD closes it
+PASS  Eye-reset HUD preview uses the eye exercise
+PASS  Prayer HUD preview can mark the prayer prayed
+PASS  Region filter narrows the exercise library
+PASS  All regions restores the full catalog
+PASS  Start now on an exercise card opens the overlay
+PASS  Prayer page lists today's five obligatory prayers
+PASS  Switching the provider updates preferences
+PASS  Location search dialog opens and closes cleanly
+PASS  City search normalizes diacritics and applies a Vaktija location
+PASS  ICS subscription dialog stores a feed
+PASS  Microsoft 365 switch persists the opt-in
+PASS  Preferences survive a host restart
+PASS  Icon-only controls expose accessible names
+PASS  Tray icon and global shortcut initialize
+PASS  Tray activation path toggles the popover
+PASS  Language picker switches the app through the General page
+PASS  Bosnian switches the interface without a restart
+PASS  Arabic flips the window to right-to-left
+PASS  Urdu renders right-to-left
+PASS  German stays left-to-right and persists
+PASS  English restores left-to-right layout
+------------------------------------------------------------------------
+Passed: 45   Failed: 0

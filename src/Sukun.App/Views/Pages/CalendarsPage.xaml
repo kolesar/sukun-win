@@ -1,0 +1,131 @@
+﻿<UserControl x:Class="Sukun.App.Views.Pages.CalendarsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:loc="clr-namespace:Sukun.App.Localization">
+
+    <StackPanel>
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr calendars.noticeEyebrow}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="700"
+                           Text="{loc:Tr calendars.noticeBody}" />
+
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.hardware}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr calendars.hardwareSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="HardwareSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.focus}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr calendars.focusSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="FocusSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.foreground}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr calendars.foregroundSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="FrontmostSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr calendars.liveSignals}" Style="{StaticResource Text.Eyebrow}" />
+                <UniformGrid x:Name="SignalGrid" Columns="3" Margin="0,12,0,0" />
+                <TextBlock Text="{loc:Tr calendars.liveSignalsNote}"
+                           Style="{StaticResource Text.Caption}" Margin="0,10,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr nav.calendars}" Style="{StaticResource Text.Eyebrow}" />
+                <TextBlock Style="{StaticResource Text.Body}" Margin="0,6,0,0" MaxWidth="700"
+                           Text="{loc:Tr calendars.calendarsBody}" />
+
+
+                <Grid Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.m365}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr calendars.m365Sub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="GraphSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+
+                <Grid Margin="0,14,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.clientId}" Style="{StaticResource Text.Caption}" />
+                        <TextBox x:Name="ClientIdBox" Style="{StaticResource Input}" Width="340"
+                                 HorizontalAlignment="Left" LostFocus="OnSettingChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                        <TextBlock Text="{loc:Tr calendars.tenant}" Style="{StaticResource Text.Caption}" />
+                        <TextBox x:Name="TenantBox" Style="{StaticResource Input}" Width="150"
+                                 HorizontalAlignment="Left" LostFocus="OnSettingChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="{loc:Tr calendars.connect}" Style="{StaticResource Button.Secondary}" Padding="14,7"
+                            Click="OnConnectClick" />
+                    <Button Content="{loc:Tr calendars.addIcs}" Style="{StaticResource Button.Ghost}"
+                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Margin="8,0,0,0"
+                            Padding="14,7" Click="OnAddIcsClick" />
+                    <TextBlock x:Name="ConnectionStatus" Style="{StaticResource Text.Caption}" VerticalAlignment="Center"
+                               Margin="14,0,0,0" />
+                </StackPanel>
+
+                <ItemsControl x:Name="SubscriptionList" Margin="0,12,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource Text.Body}" FontSize="12.5" />
+                                <TextBlock Grid.Column="1" Text="{Binding Url}" Style="{StaticResource Text.Caption}"
+                                           MaxWidth="380" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+            <StackPanel>
+                <TextBlock Text="{loc:Tr calendars.courtesy}" Style="{StaticResource Text.Eyebrow}" />
+                <Grid Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Tr calendars.preMeeting}" Style="{StaticResource Text.BodyStrong}" />
+                        <TextBlock Text="{loc:Tr calendars.preMeetingSub}"
+                                   Style="{StaticResource Text.Caption}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <ToggleButton x:Name="PreMeetingSwitch" Style="{StaticResource Switch}" HorizontalAlignment="Right"
+                                  VerticalAlignment="Center" Checked="OnSettingChanged" Unchecked="OnSettingChanged" />
+                </Grid>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

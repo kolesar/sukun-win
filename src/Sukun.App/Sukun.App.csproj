@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>Sukun</AssemblyName>
+    <RootNamespace>Sukun.App</RootNamespace>
+    <StartupObject>Sukun.App.Program</StartupObject>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationIcon>Assets\sukun.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\sukun.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WinForms adds global usings for System.Drawing/System.Windows.Forms that collide with
+         WPF types (Brush, Point, UserControl, Application). Sukun uses WinForms only for the
+         tray icon, so those usings are removed and referenced explicitly where needed. -->
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sukun.Core\Sukun.Core.csproj" />
+  </ItemGroup>
+</Project>
