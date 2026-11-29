@@ -81,7 +81,7 @@ Architecture, key conventions, coverage matrix, and the extension guide:
 
 ## Install
 
-Run **`SukunSetup.exe`**. It is a single self-contained wizard: it needs no administrator rights, no
+Build **`SukunSetup.exe`** with `scripts/build-setup.ps1` (it is generated under `artifacts/` and is intentionally not committed because of its size). The wizard is self-contained: it needs no administrator rights, no
 separate .NET installation, and installs for the current Windows account only. It can also reinstall
 or uninstall, preserves history in `%LOCALAPPDATA%\Sukun`, and ships in all ten app languages.
 
