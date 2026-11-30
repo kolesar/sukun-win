@@ -15,6 +15,9 @@ public sealed class ContextEngine
     private (BreakKind Kind, DateTime StartedAt, string Reason)? _pendingNudge;
     private double _lastAdaptiveMultiplier = 1.0;
     private string? _lastPreMarathonKey;
+    private double _currentMeetingSeconds;
+    private int _lastCompletedMeetingMinutes;
+    private DateTime? _lastMeetingEndedAt;
 
     public ContextEngine(
         ErgonomicPreferences? preferences = null,
@@ -187,6 +190,21 @@ public sealed class ContextEngine
             Stats.LongestSittingStreakSeconds = Math.Max(Stats.LongestSittingStreakSeconds, Stats.ContinuousSittingSeconds);
             ActivePostureSeconds += dt;
             ActiveEyeSeconds += dt;
+
+            var isRealMeetingOrCall = blockReasons.Any(reason =>
+                reason.Kind is not MeetingBlockKind.ManualPause and not MeetingBlockKind.FocusModeActive);
+            if (isRealMeetingOrCall)
+            {
+                _currentMeetingSeconds += dt;
+                Stats.RecordHourlyTick(now.Hour, dt, isDeepFocus: false, isMeeting: true);
+            }
+            else if (!blockReasons.Any(reason => reason.Kind == MeetingBlockKind.ManualPause))
+            {
+                var isDeep = snapshot.FrontmostAppCategory is WorkAppCategory.CodingAndWriting
+                    or WorkAppCategory.DesignOrCreative;
+                Stats.RecordHourlyTick(now.Hour, dt, isDeep, isMeeting: false);
+            }
+
             _wasDeferredInMeeting = blockReasons.Any(r => r.Kind != MeetingBlockKind.ManualPause);
             _flowDeferralStartedAt = null;
 
@@ -196,12 +214,17 @@ public sealed class ContextEngine
             return hadPending ? ContextAction.DismissPrompts("Meeting or Focus started") : ContextAction.None;
         }
 
+        if (_currentMeetingSeconds > 0) FinalizeCompletedMeetingSession(now);
+
         // 6. Active desk time
         Stats.ActiveDeskSecondsToday += dt;
         Stats.ContinuousSittingSeconds += dt;
         Stats.LongestSittingStreakSeconds = Math.Max(Stats.LongestSittingStreakSeconds, Stats.ContinuousSittingSeconds);
         ActivePostureSeconds += dt;
         ActiveEyeSeconds += dt;
+        var isDeepFocusCategory = snapshot.FrontmostAppCategory is WorkAppCategory.CodingAndWriting
+            or WorkAppCategory.DesignOrCreative;
+        Stats.RecordHourlyTick(now.Hour, dt, isDeepFocusCategory, isMeeting: false);
         if (Preferences.UseFrontmostAppContext)
         {
             AdaptationProfile.RecordActiveWork(snapshot.FrontmostAppCategory, dt, Stats.DateKey);
@@ -301,7 +324,9 @@ public sealed class ContextEngine
 
         var effectiveMaxDeferral = snapshot.ScheduleInsight.IsHighCognitiveLoadContext
             ? Math.Min(300, Preferences.MaxFlowDeferralSeconds * 1.5)
-            : Preferences.MaxFlowDeferralSeconds;
+            : snapshot.IsInPeakFocusWindow
+                ? Math.Min(270, Preferences.MaxFlowDeferralSeconds * 1.35)
+                : Preferences.MaxFlowDeferralSeconds;
 
         if (!isNaturalAppSwitchBreakpoint && snapshot.HidIdleSeconds < Preferences.WaitForInputLullSeconds)
         {
@@ -363,6 +388,9 @@ public sealed class ContextEngine
         _flowDeferralStartedAt = null;
         SnoozedUntil = null;
         Stats.RecordCompleted(exercise);
+        _currentMeetingSeconds = 0;
+        _lastCompletedMeetingMinutes = 0;
+        _lastMeetingEndedAt = null;
 
         if (Preferences.AdaptToBehavior && exercise.BreakKind != BreakKind.EyeReset2020)
         {
@@ -424,6 +452,39 @@ public sealed class ContextEngine
             BreakOutcomeKind.SwappedAnother, exercise.Id, exercise.BodyRegion, now.Hour, LastWorkCategory, LastEventLoad);
     }
 
+    /// <summary>Recent meeting/call duration if it ended within the last 10 minutes.</summary>
+    public int RecentCompletedMeetingMinutes(DateTime now)
+    {
+        if (_lastMeetingEndedAt is not DateTime endedAt) return 0;
+        return (now - endedAt).TotalSeconds <= 600 ? _lastCompletedMeetingMinutes : 0;
+    }
+
+    /// <summary>Merges today's calendar digest into the local stats without disturbing live timers.</summary>
+    public void ApplyCalendarMeetingDigest(DailyMeetingDigest digest, DateTime? now = null)
+    {
+        RolloverDayIfNeeded(now ?? DateTime.Now);
+        Stats.ApplyCalendarMeetingDigest(digest);
+    }
+
+    /// <summary>Clears today's counters and timing state for an explicit user reset.</summary>
+    public void ResetTodayStats(DateTime? now = null)
+    {
+        Stats = new DailyErgonomicStats(DateKey.For(now ?? DateTime.Now));
+        ResetTimers();
+    }
+
+    private void FinalizeCompletedMeetingSession(DateTime endedAt)
+    {
+        var durationSeconds = _currentMeetingSeconds;
+        _currentMeetingSeconds = 0;
+        if (durationSeconds >= 180) Stats.LiveCallSessionsCount += 1;
+        var minutes = (int)Math.Round(durationSeconds / 60.0);
+        if (minutes >= 15)
+        {
+            _lastCompletedMeetingMinutes = minutes;
+            _lastMeetingEndedAt = endedAt;
+        }
+    }
     public void ResetTimers()
     {
         _pendingNudge = null;
@@ -538,6 +599,9 @@ public sealed class ContextEngine
         _awayAccumulatedSeconds = 0;
         _pendingNudge = null;
         _flowDeferralStartedAt = null;
+        _currentMeetingSeconds = 0;
+        _lastCompletedMeetingMinutes = 0;
+        _lastMeetingEndedAt = null;
         SnoozedUntil = null;
         _lastPreMarathonKey = null;
     }

@@ -4,6 +4,7 @@ using Sukun.Core;
 using Sukun.Core.Audio;
 using Sukun.Core.Localization;
 using Sukun.Core.Prayer;
+using Sukun.Core.Updates;
 
 namespace Sukun.App;
 
@@ -124,6 +125,10 @@ public sealed class AppHost : IDisposable
     public PrayerStatusSnapshot PrayerStatus { get; private set; } = PrayerStatusSnapshot.Empty;
     public DailyPrayerSchedule? PrayerToday => _prayer.Today;
     public ScheduleInsight Schedule { get; private set; } = ScheduleInsight.Empty;
+    public AdaptiveBreakGuidance AdaptiveGuidance { get; private set; } = new();
+    public WorkRhythmSummary WorkRhythm7d { get; private set; } = WorkRhythmSummary.Empty;
+    public WindowsUpdateService Updates { get; } = new();
+    public AvailableUpdate? AvailableUpdate { get; private set; }
     public BreakRequest? PendingBreak => _pendingBreak;
     public bool IsPaused => _manualPauseUntil is DateTime until && DateTime.Now < until;
     public DateTime? ManualPauseUntil => _manualPauseUntil;
@@ -142,9 +147,35 @@ public sealed class AppHost : IDisposable
         _prayerTimer.Start();
         _ = RefreshCalendarAsync();
         _ = RefreshPrayerAsync(force: true);
+        _ = AutoCheckForUpdatesAsync();
         Tick();
     }
 
+    /// <summary>Checks GitHub Releases and returns the normalized result for the About page.</summary>
+    public async Task<UpdateCheckResult> CheckForUpdatesAsync()
+    {
+        var result = await Updates.CheckAsync();
+        AvailableUpdate = result.Update;
+        if (result.Update is not null) StateChanged?.Invoke();
+        return result;
+    }
+
+    private async Task AutoCheckForUpdatesAsync()
+    {
+        if (!Preferences.AutoCheckForUpdates) return;
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(8));
+            if (!Preferences.AutoCheckForUpdates) return;
+            var result = await Updates.CheckAsync();
+            AvailableUpdate = result.Update;
+            if (result.Update is not null) StateChanged?.Invoke();
+        }
+        catch
+        {
+            // Updates are best-effort; offline use is fully supported.
+        }
+    }
     public void Stop()
     {
         _timer.Stop();
@@ -166,6 +197,18 @@ public sealed class AppHost : IDisposable
             var (activeEvents, upcomingEvents) = PartitionEvents(now);
             Schedule = ScheduleAnalyzer.Analyze(activeEvents, upcomingEvents, now);
 
+            var liveHistory = History;
+            liveHistory.Upsert(Stats, PrayerEngine.CompletedPrayersToday);
+            WorkRhythm7d = WorkRhythmAnalyzer.Analyze(liveHistory, Engine.AdaptationProfile, 7, now);
+            AdaptiveGuidance = AdaptiveBreakPolicy.Evaluate(
+                now,
+                reading.FrontmostCategory,
+                Schedule,
+                Engine.AdaptationProfile,
+                WorkRhythm7d,
+                (int)(Stats.ContinuousSittingSeconds / 60),
+                Engine.RecentCompletedMeetingMinutes(now));
+
             var snapshot = new SignalSnapshot
             {
                 Now = now,
@@ -183,7 +226,8 @@ public sealed class AppHost : IDisposable
                 FrontmostAppCategory = reading.FrontmostCategory,
                 FrontmostAppName = reading.ForegroundApp,
                 ScheduleInsight = Schedule,
-                AdaptiveIntervalMultiplier = 1.0,
+                AdaptiveIntervalMultiplier = Preferences.AdaptToBehavior ? AdaptiveGuidance.PacingMultiplier : 1.0,
+                IsInPeakFocusWindow = Preferences.AdaptToBehavior && AdaptiveGuidance.IsPeakFocusProtectionActive,
                 SecondsSinceAppSwitch = reading.SecondsSinceAppSwitch,
             };
             _lastSnapshot = snapshot;
@@ -308,9 +352,11 @@ public sealed class AppHost : IDisposable
                 now.Hour, Engine.LastWorkCategory, Engine.LastEventLoad)
             : Array.Empty<BodyRegion>();
 
-        var preferred = contextRegions.Count > 0
-            ? contextRegions
-            : Engine.LastWorkCategory.PreferredRegions();
+        var preferred = AdaptiveGuidance.PriorityRegions.Count > 0
+            ? AdaptiveGuidance.PriorityRegions.Concat(contextRegions).Distinct().ToList()
+            : contextRegions.Count > 0
+                ? contextRegions
+                : Engine.LastWorkCategory.PreferredRegions();
 
         var avoided = Preferences.AdaptToBehavior
             ? Engine.AdaptationProfile.AvoidedExerciseIds()
@@ -327,7 +373,8 @@ public sealed class AppHost : IDisposable
             preferSeated: seated,
             preferredRegions: preferred,
             avoidedIds: avoided,
-            maxDurationSeconds: maxDurationSeconds ?? (Schedule.ShouldPreferShortSeatedBreak ? 40 : null));
+            maxDurationSeconds: maxDurationSeconds ?? (Schedule.ShouldPreferShortSeatedBreak ? 40 : null),
+            preferStanding: AdaptiveGuidance.PreferStanding);
     }
 
     // MARK: - User actions
@@ -589,6 +636,8 @@ public sealed class AppHost : IDisposable
         FrontmostAppName = _lastSnapshot.FrontmostAppName,
         Schedule = Schedule,
         Stats = Stats,
+        Guidance = AdaptiveGuidance,
+        Rhythm = WorkRhythm7d,
         History = History,
         Adaptation = Engine.AdaptationProfile,
         Prayer = PrayerStatus,
@@ -748,6 +797,8 @@ public sealed class AppHost : IDisposable
             {
                 _calendarEvents = events;
             }
+            Engine.ApplyCalendarMeetingDigest(
+                WorkRhythmAnalyzer.MakeDailyMeetingDigest(events, DateTime.Now));
             StateChanged?.Invoke();
         }
         catch
@@ -786,6 +837,7 @@ public sealed class AppHost : IDisposable
         _store.Flush();
         Sound.Dispose();
         Sensors.Dispose();
+        Updates.Dispose();
     }
 }
 

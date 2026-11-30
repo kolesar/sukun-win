@@ -221,7 +221,7 @@ immediately instead of animating.
 
 ## Verification
 
-- **116 unit tests**, including:
+- **127 unit tests**, including:
   - palette token parity across light/dark/high-contrast;
   - WCAG AA checks for 18 foreground/background pairs per palette;
   - accent gradient endpoint checks;

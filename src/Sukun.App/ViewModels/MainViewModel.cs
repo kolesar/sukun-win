@@ -78,6 +78,11 @@ public sealed class MainViewModel : ObservableObject
     private string _averageBreaksText = string.Empty;
     private string _sittingQualityText = string.Empty;
     private string _favoriteRegionsText = string.Empty;
+    private string _rhythmMeetingsText = "—";
+    private string _rhythmPeakText = "—";
+    private string _rhythmReceptiveText = "—";
+    private string _rhythmFocusText = "—";
+    private string _adaptiveWhyText = string.Empty;
 
     public MainViewModel(AppHost host)
     {
@@ -190,6 +195,12 @@ public sealed class MainViewModel : ObservableObject
     public string AverageBreaksText { get => _averageBreaksText; private set => Set(ref _averageBreaksText, value); }
     public string SittingQualityText { get => _sittingQualityText; private set => Set(ref _sittingQualityText, value); }
     public string FavoriteRegionsText { get => _favoriteRegionsText; private set => Set(ref _favoriteRegionsText, value); }
+    public string RhythmMeetingsText { get => _rhythmMeetingsText; private set => Set(ref _rhythmMeetingsText, value); }
+    public string RhythmPeakText { get => _rhythmPeakText; private set => Set(ref _rhythmPeakText, value); }
+    public string RhythmReceptiveText { get => _rhythmReceptiveText; private set => Set(ref _rhythmReceptiveText, value); }
+    public string RhythmFocusText { get => _rhythmFocusText; private set => Set(ref _rhythmFocusText, value); }
+    public string AdaptiveWhyText { get => _adaptiveWhyText; private set => Set(ref _adaptiveWhyText, value); }
+    public ObservableCollection<TrendPoint> RhythmTrend { get; private set; } = new();
 
     public string ShortBoutsText { get; private set; } = "0";
     public string MediumBoutsText { get; private set; } = "0";
@@ -281,6 +292,7 @@ public sealed class MainViewModel : ObservableObject
         HasScheduleBanner = ScheduleBanner.Length > 0;
 
         RefreshPrayer(now);
+        RefreshWorkRhythm();
 
         RaiseAll(nameof(BreaksTodayText), nameof(NaturalTodayText), nameof(LongestSitText),
             nameof(EyeTodayText), nameof(WalkTodayText), nameof(StretchTodayText),
@@ -354,6 +366,32 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
+    private void RefreshWorkRhythm()
+    {
+        var summary = _host.WorkRhythm7d;
+        RhythmMeetingsText = summary.TrackedWorkDays == 0
+            ? T("insights.rhythmNoData")
+            : T("insights.rhythmMeetings", summary.TotalMeetings, summary.TotalMeetingMinutes);
+        RhythmPeakText = summary.PeakFocusWindow?.FormattedRange ?? "—";
+        RhythmReceptiveText = summary.MostReceptiveBreakWindow?.FormattedRange ?? "—";
+        RhythmFocusText = T("insights.rhythmFocusShare", summary.FocusSharePercent);
+        AdaptiveWhyText = _host.AdaptiveGuidance.HeadlineReason
+                          ?? (_host.AdaptiveGuidance.ActivePlanBadges.Count > 0
+                              ? string.Join(" · ", _host.AdaptiveGuidance.ActivePlanBadges)
+                              : T("insights.rhythmStandard"));
+
+        var points = new ObservableCollection<TrendPoint>();
+        foreach (var point in summary.HourlyPoints)
+        {
+            points.Add(new TrendPoint
+            {
+                Label = point.Hour % 2 == 0 ? $"{point.Hour:00}" : string.Empty,
+                Value = point.TotalAvgMinutes,
+            });
+        }
+        RhythmTrend = points;
+        Raise(nameof(RhythmTrend));
+    }
     public void RefreshCollections()
     {
         _lastCollectionRefresh = DateTime.Now;

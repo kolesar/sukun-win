@@ -53,6 +53,6 @@ These are exactly the civil times decoded from the live Vaktija.eu `__NEXT_DATA_
 - a Bosanski Brod/`VaktijaBa` entry is rejected for München/`VaktijaEu`;
 - the same entry with the right source and city is accepted, and a different date is rejected.
 
-**116/116 unit tests pass**, and the installed build passes **45/45 UI steps** plus `--selftest`.
+**127/127 unit tests pass**, and the installed build passes **45/45 UI steps** plus `--selftest`.
 
 See [custom-prayer-times.md](custom-prayer-times.md) for fixed seasonal/jamaat times such as Dhuhr 13:30 summer / 12:30 winter.

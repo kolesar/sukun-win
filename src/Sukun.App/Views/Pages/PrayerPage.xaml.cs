@@ -15,6 +15,7 @@ public partial class PrayerPage : UserControl, IDashboardPage
     private readonly MainViewModel _viewModel;
     private bool _uiReady;
     private bool _loading;
+    private bool _locationRefreshInProgress;
     private IReadOnlyList<PrayerRuleMode> _customModes = Array.Empty<PrayerRuleMode>();
 
     public PrayerPage(AppHost host, MainViewModel viewModel)
@@ -36,7 +37,7 @@ public partial class PrayerPage : UserControl, IDashboardPage
 
     private void OnHostStateChanged()
     {
-        if (!IsLoaded) return;
+        if (!IsLoaded || _locationRefreshInProgress) return;
         Dispatcher.BeginInvoke(new Action(RefreshPrayerSurface));
     }
 
@@ -437,13 +438,14 @@ public partial class PrayerPage : UserControl, IDashboardPage
 
         var selectedTitle = dialog.SelectedTitle ?? string.Empty;
         var preferences = _host.Preferences;
-        dialog.SelectedApply(preferences.Prayer);
-        _host.ApplyPreferences(preferences, refreshPrayer: false);
-        LoadFromPreferences();
-        StatusText.Text = Loc.T("common.locationSet", selectedTitle);
-
+        _locationRefreshInProgress = true;
         try
         {
+            dialog.SelectedApply(preferences.Prayer);
+            _host.ApplyPreferences(preferences, refreshPrayer: false);
+            LoadFromPreferences();
+            StatusText.Text = Loc.T("common.locationSet", selectedTitle);
+
             await _host.RefreshPrayerAsync(force: true);
             _viewModel.Refresh();
             _viewModel.RefreshPrayerRows();
@@ -455,6 +457,10 @@ public partial class PrayerPage : UserControl, IDashboardPage
         catch (Exception exception)
         {
             StatusText.Text = Loc.T("dialogs.searchFailed", exception.Message);
+        }
+        finally
+        {
+            _locationRefreshInProgress = false;
         }
     }
 }

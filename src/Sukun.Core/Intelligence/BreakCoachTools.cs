@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using Sukun.Core.Prayer;
@@ -433,6 +433,13 @@ internal static class CoachExercisePlanner
     public static IReadOnlyList<BodyRegion> CombinedPreferredRegions(BreakCoachContext context, bool useExploration)
     {
         var regions = new List<BodyRegion>(CoachPhrases.RegionsMentionedIn(context.UserNote));
+        if (context.Guidance is { PriorityRegions.Count: > 0 } guidance)
+        {
+            foreach (var region in guidance.PriorityRegions)
+            {
+                if (!regions.Contains(region)) regions.Add(region);
+            }
+        }
 
         var adaptation = context.Adaptation ?? new AdaptationProfile();
         var schedule = context.Schedule ?? ScheduleInsight.Empty;
@@ -476,6 +483,7 @@ internal static class CoachExercisePlanner
         if (!string.IsNullOrWhiteSpace(excludingExerciseId)) excludedIds.Add(excludingExerciseId);
 
         var preferSeated = schedule.ShouldPreferShortSeatedBreak;
+        var preferStanding = !preferSeated && context.Guidance?.PreferStanding == true;
         int? maxDuration = preferSeated ? 35 : null;
         var preferred = CombinedPreferredRegions(context, useExploration: true);
         var avoided = adaptation.AvoidedExerciseIds();
@@ -491,7 +499,8 @@ internal static class CoachExercisePlanner
             preferSeated,
             preferred,
             avoided,
-            maxDuration);
+            maxDuration,
+            preferStanding);
     }
 
     /// <summary>Picks a sensible exercise for a body region when the coach asks to stretch right now.</summary>
@@ -509,6 +518,10 @@ internal static class CoachExercisePlanner
     public static string BuildCoachingNote(BreakCoachContext context, Exercise exercise)
     {
         var schedule = context.Schedule ?? ScheduleInsight.Empty;
+        if (!string.IsNullOrWhiteSpace(context.Guidance?.HeadlineReason))
+        {
+            return context.Guidance!.HeadlineReason!;
+        }
         if (schedule.IsMeetingMarathonImminent)
         {
             return $"Prep before your {schedule.UpcomingMarathonMinutes}m meeting block with {exercise.Name}.";

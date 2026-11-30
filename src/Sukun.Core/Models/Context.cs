@@ -1,4 +1,4 @@
-namespace Sukun.Core;
+﻿namespace Sukun.Core;
 
 public enum OffDutyReason
 {
@@ -179,6 +179,9 @@ public sealed record SignalSnapshot
     public double AdaptiveIntervalMultiplier { get; init; } = 1.0;
     /// <summary>Seconds since the user last switched foreground apps (a natural task breakpoint).</summary>
     public double? SecondsSinceAppSwitch { get; init; }
+
+    /// <summary>True when the current hour falls inside the learned peak focus window.</summary>
+    public bool IsInPeakFocusWindow { get; init; }
 }
 
 public enum WorkAppCategory

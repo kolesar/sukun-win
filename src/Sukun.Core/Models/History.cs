@@ -1,4 +1,4 @@
-namespace Sukun.Core;
+﻿namespace Sukun.Core;
 
 /// <summary>Sedentary bout buckets grounded in Diaz et al. (Annals of Internal Medicine 2017).</summary>
 public enum SittingBoutBucket
@@ -19,6 +19,36 @@ public static class SittingBoutBucketInfo
     };
 }
 
+/// <summary>Per-hour local-only activity telemetry (no titles, keystrokes, or cloud storage).</summary>
+public sealed class HourlyActivityBucket
+{
+    /// <summary>Active non-meeting desk seconds during this clock hour.</summary>
+    public double ActiveSeconds { get; set; }
+
+    /// <summary>Subset of <see cref="ActiveSeconds"/> spent in deep cognitive work.</summary>
+    public double DeepFocusSeconds { get; set; }
+
+    /// <summary>Seconds spent in calls, calendar meetings, or presentations.</summary>
+    public double MeetingSeconds { get; set; }
+
+    public double TotalSeconds => ActiveSeconds + MeetingSeconds;
+}
+
+/// <summary>Summary of one calendar day's busy meetings computed locally from calendar events.</summary>
+public sealed class DailyMeetingDigest
+{
+    public int MeetingCount { get; set; }
+    public int MeetingMinutes { get; set; }
+    public int BackToBackChains { get; set; }
+
+    /// <summary>Meeting counts keyed by <see cref="TimeOfDayBucket"/> raw value.</summary>
+    public Dictionary<string, int> MeetingsByPeriod { get; set; } = new();
+
+    /// <summary>Scheduled meeting minutes per clock hour (0...23).</summary>
+    public Dictionary<int, int> MeetingMinutesByHour { get; set; } = new();
+
+    public static DailyMeetingDigest Empty => new();
+}
 public sealed class DailyErgonomicStats
 {
     public string DateKey { get; set; } = Core.DateKey.For(DateTime.Now);
@@ -36,6 +66,24 @@ public sealed class DailyErgonomicStats
     public Dictionary<string, int> SittingBoutCounts { get; set; } = new();
     /// <summary>Completed stretches grouped by <see cref="BodyRegion"/> raw value.</summary>
     public Dictionary<string, int> RegionCounts { get; set; } = new();
+
+    /// <summary>Per-hour local desk/focus/meeting rhythm keyed by clock hour 0...23.</summary>
+    public Dictionary<int, HourlyActivityBucket> HourlyBuckets { get; set; } = new();
+
+    /// <summary>Busy calendar meeting count for today.</summary>
+    public int CalendarMeetingCount { get; set; }
+
+    /// <summary>Total merged busy calendar meeting minutes today.</summary>
+    public int CalendarMeetingMinutes { get; set; }
+
+    /// <summary>Back-to-back calendar meeting transitions (gap <= 5 minutes) today.</summary>
+    public int BackToBackMeetingChains { get; set; }
+
+    /// <summary>Meeting counts grouped by <see cref="TimeOfDayBucket"/> raw value.</summary>
+    public Dictionary<string, int> MeetingsByPeriod { get; set; } = new();
+
+    /// <summary>Hardware/Teams live call sessions (>= 3 minutes) detected today.</summary>
+    public int LiveCallSessionsCount { get; set; }
 
     public DailyErgonomicStats() { }
 
@@ -85,6 +133,65 @@ public sealed class DailyErgonomicStats
 
     public int BoutCount(SittingBoutBucket bucket) => SittingBoutCounts.GetValueOrDefault(bucket.ToRaw());
 
+    /// <summary>Accumulates local hourly activity, capped at 3600 seconds per bucket.</summary>
+    public void RecordHourlyTick(int hour, double seconds, bool isDeepFocus, bool isMeeting)
+    {
+        if (seconds <= 0) return;
+        var clampedHour = Math.Clamp(hour, 0, 23);
+        if (!HourlyBuckets.TryGetValue(clampedHour, out var bucket))
+        {
+            bucket = new HourlyActivityBucket();
+            HourlyBuckets[clampedHour] = bucket;
+        }
+
+        if (isMeeting)
+        {
+            bucket.MeetingSeconds = Math.Min(3600, bucket.MeetingSeconds + seconds);
+        }
+        else
+        {
+            bucket.ActiveSeconds = Math.Min(3600, bucket.ActiveSeconds + seconds);
+            if (isDeepFocus)
+            {
+                bucket.DeepFocusSeconds = Math.Min(bucket.ActiveSeconds, bucket.DeepFocusSeconds + seconds);
+            }
+        }
+    }
+
+    /// <summary>Idempotently merges today's full-day calendar digest so morning meetings survive a midday launch.</summary>
+    public void ApplyCalendarMeetingDigest(DailyMeetingDigest digest)
+    {
+        if (digest is null) return;
+        CalendarMeetingCount = digest.MeetingCount;
+        CalendarMeetingMinutes = digest.MeetingMinutes;
+        BackToBackMeetingChains = digest.BackToBackChains;
+        if (digest.MeetingsByPeriod.Count > 0 || digest.MeetingCount == 0)
+        {
+            MeetingsByPeriod = new Dictionary<string, int>(digest.MeetingsByPeriod);
+        }
+
+        foreach (var (hour, minutes) in digest.MeetingMinutesByHour)
+        {
+            if (minutes <= 0) continue;
+            var clampedHour = Math.Clamp(hour, 0, 23);
+            if (!HourlyBuckets.TryGetValue(clampedHour, out var bucket))
+            {
+                bucket = new HourlyActivityBucket();
+                HourlyBuckets[clampedHour] = bucket;
+            }
+            bucket.MeetingSeconds = Math.Min(3600, Math.Max(bucket.MeetingSeconds, minutes * 60.0));
+        }
+    }
+
+    public double TotalHourlyMeetingSeconds => HourlyBuckets.Values.Sum(b => b.MeetingSeconds);
+
+    public double TotalHourlyDeepFocusSeconds => HourlyBuckets.Values.Sum(b => b.DeepFocusSeconds);
+
+    public int EffectiveMeetingCount => Math.Max(CalendarMeetingCount, LiveCallSessionsCount);
+
+    public int EffectiveMeetingMinutes => Math.Max(
+        CalendarMeetingMinutes,
+        (int)Math.Round(TotalHourlyMeetingSeconds / 60.0));
     public int TotalCompletedBreaks => StretchesCompleted + NaturalBreaksCredited;
 }
 

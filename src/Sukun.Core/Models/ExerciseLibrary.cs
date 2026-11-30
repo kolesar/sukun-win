@@ -1,4 +1,4 @@
-namespace Sukun.Core;
+﻿namespace Sukun.Core;
 
 /// <summary>Clinical desk-stretch catalog, matching the macOS library one-to-one.</summary>
 public static class ExerciseLibrary
@@ -279,7 +279,8 @@ public static class ExerciseLibrary
         bool preferSeated = false,
         IReadOnlyList<BodyRegion>? preferredRegions = null,
         IReadOnlySet<string>? avoidedIds = null,
-        int? maxDurationSeconds = null)
+        int? maxDurationSeconds = null,
+        bool preferStanding = false)
     {
         preferredRegions ??= Array.Empty<BodyRegion>();
         avoidedIds ??= new HashSet<string>();
@@ -300,9 +301,13 @@ public static class ExerciseLibrary
             return true;
         }).ToList();
 
-        var pool = candidates.Count > 0
+        var basePool = candidates.Count > 0
             ? candidates
             : Exercises.Where(e => e.BreakKind == BreakKind.MicroStretch && (!preferSeated || !e.RequiresStanding)).ToList();
+        var standingPool = preferStanding && !preferSeated
+            ? basePool.Where(e => e.RequiresStanding).ToList()
+            : new List<Exercise>();
+        var pool = standingPool.Count > 0 ? standingPool : basePool;
         var safePool = pool.Count > 0
             ? pool
             : Exercises.Where(e => e.BreakKind == BreakKind.MicroStretch).ToList();

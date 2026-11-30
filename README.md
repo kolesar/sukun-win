@@ -9,7 +9,7 @@ Windows 11–styled WPF application.
 .
 ├─ src/Sukun.Core/     # platform-neutral port of SukunCore (net8.0, zero dependencies)
 ├─ src/Sukun.App/      # WPF shell: tray, popover, HUD, overlay, dashboard, onboarding
-├─ tests/Sukun.Tests/  # zero-dependency console test suite (116 tests)
+├─ tests/Sukun.Tests/  # zero-dependency console test suite (127 tests)
 ├─ scripts/generate-icons.ps1 # multi-resolution app icon + 256 px mark
 ├─ scripts/            # build.ps1, bootstrap-dotnet.ps1
 ├─ docs/screenshots/   # rendered windows (regenerate with --render)
@@ -91,7 +91,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-setup.ps1
 # output: artifacts/SukunSetup.exe
 ```
 
-The same executable supports silent install/uninstall; see [`docs/installer.md`](docs/installer.md). City search: [`docs/city-search.md`](docs/city-search.md). Windows AI: [`docs/intelligence.md`](docs/intelligence.md). Calendar integration: [`docs/calendars.md`](docs/calendars.md). Animation pacing: [`docs/exercise-animation.md`](docs/exercise-animation.md). Dhikr language policy: [`docs/dhikr-localization.md`](docs/dhikr-localization.md). Vaktija cache/live verification: [`docs/prayer-times.md`](docs/prayer-times.md). Fixed seasonal/jamaat times: [`docs/custom-prayer-times.md`](docs/custom-prayer-times.md).
+The same executable supports silent install/uninstall; see [`docs/installer.md`](docs/installer.md). City search: [`docs/city-search.md`](docs/city-search.md). Windows AI: [`docs/intelligence.md`](docs/intelligence.md). Calendar integration: [`docs/calendars.md`](docs/calendars.md). Animation pacing: [`docs/exercise-animation.md`](docs/exercise-animation.md). Dhikr language policy: [`docs/dhikr-localization.md`](docs/dhikr-localization.md). Vaktija cache/live verification: [`docs/prayer-times.md`](docs/prayer-times.md). Fixed seasonal/jamaat times: [`docs/custom-prayer-times.md`](docs/custom-prayer-times.md). Work rhythm and adaptive pacing: [`docs/work-rhythm.md`](docs/work-rhythm.md). Windows updater and release manifest: [`docs/updates.md`](docs/updates.md).
 
 ## Quick start
 
@@ -195,7 +195,7 @@ Set `SUKUN_DATA_DIR` to relocate storage (portable/testing).
 ## Verification
 
 ```powershell
-# 116 unit tests over the ported core (engine, library, bandit, prayer, astronomy, audio, localization, design system)
+# 127 unit tests over the ported core (engine, library, bandit, prayer, astronomy, audio, localization, design system)
 dotnet run --project tests/Sukun.Tests
 
 # End-to-end smoke test: persistence, sensors, astronomy, coach, integrations

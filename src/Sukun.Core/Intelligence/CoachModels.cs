@@ -99,6 +99,12 @@ public sealed record BreakCoachContext
     /// <summary>Learned pacing and body-region preferences (contextual bandit).</summary>
     public AdaptationProfile Adaptation { get; init; } = new();
 
+    /// <summary>Adaptive policy guidance for this moment, when evaluated by the host.</summary>
+    public AdaptiveBreakGuidance? Guidance { get; init; }
+
+    /// <summary>Rolling work-rhythm summary used for peak-focus and meeting-aware coaching.</summary>
+    public WorkRhythmSummary? Rhythm { get; init; }
+
     /// <summary>Local time the recommendation is being made for.</summary>
     public DateTime Now { get; init; } = DateTime.Now;
 }
@@ -128,6 +134,12 @@ public sealed record CoachLiveContext
     /// <summary>Today's ergonomic counters.</summary>
     public DailyErgonomicStats Stats { get; init; } = new();
 
+    /// <summary>Adaptive policy guidance for this moment.</summary>
+    public AdaptiveBreakGuidance? Guidance { get; init; }
+
+    /// <summary>Rolling work-rhythm summary.</summary>
+    public WorkRhythmSummary? Rhythm { get; init; }
+
     /// <summary>Rolling 7/30-day history for anti-guilt consistency statements.</summary>
     public ErgonomicHistory? History { get; init; }
 
@@ -154,6 +166,8 @@ public sealed record CoachLiveContext
         FrontmostAppName = FrontmostAppName,
         Schedule = Schedule,
         Adaptation = Adaptation ?? new AdaptationProfile(),
+        Guidance = Guidance,
+        Rhythm = Rhythm,
         Now = Now,
     };
 }

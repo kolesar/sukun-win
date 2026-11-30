@@ -77,6 +77,10 @@ public sealed class ErgonomicPreferences
     /// <summary>Interface language code, or "system" to follow Windows.</summary>
     public string AppLanguage { get; set; } = "system";
 
+    /// <summary>Quietly check GitHub Releases once per day.</summary>
+    public bool AutoCheckForUpdates { get; set; } = true;
+    public string SkippedUpdateVersion { get; set; } = string.Empty;
+
     public bool HasCompletedOnboarding { get; set; }
 
     public ErgonomicPreferences Clone() => new()
@@ -124,6 +128,8 @@ public sealed class ErgonomicPreferences
         Prayer = Prayer.Clone(),
         AppTheme = AppTheme,
         AppLanguage = AppLanguage,
+        AutoCheckForUpdates = AutoCheckForUpdates,
+        SkippedUpdateVersion = SkippedUpdateVersion,
         HasCompletedOnboarding = HasCompletedOnboarding,
     };
 

@@ -84,7 +84,7 @@ The automated 45-step UI suite includes a deterministic three-catalog fixture an
 - restores the original preferences afterward.
 
 ```powershell
-dotnet run --project tests/Sukun.Tests                 # 116 tests
+dotnet run --project tests/Sukun.Tests                 # 127 tests
 Sukun.exe --uitest .\uitest                                    # 45 steps
 ```
 
