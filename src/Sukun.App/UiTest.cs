@@ -1243,7 +1243,7 @@ public static class UiTest
 			{
 				_host.Engine.Tick(new SignalSnapshot
 				{
-					Now = global::System.DateTime.Now,
+					Now = global::System.DateTime.Today.AddHours(23),
 					HidIdleSeconds = 1.0,
 					ScheduleInsight = _host.Schedule
 				});
@@ -1749,6 +1749,30 @@ public static class UiTest
 			obj = (object)val;
 		}
 		Step("Region filter narrows the exercise library", (Action)obj);
+		// Lottie pilot: the neck filter contains chin tucks first, so this exercises the shared asset path.
+		Step("Chin Lottie asset renders in the real overlay", delegate
+		{
+			ExerciseLibraryPage page = (ExerciseLibraryPage)_dashboard.PageHost.Content;
+			Click(Enumerable.First<Button>(FindDescendants<Button>((DependencyObject)(object)page), (Func<Button, bool>)((Button b) => (((ContentControl)b).Content?.ToString() ?? "") == "Start now")));
+			Pump();
+			OverlayWindow overlay = Enumerable.FirstOrDefault<OverlayWindow>(Enumerable.OfType<OverlayWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
+			Assert.NotNull(overlay, "Lottie pilot overlay should open");
+			Shot((FrameworkElement)(object)overlay, "overlay-lottie-chin");
+			Click(ByContent<Button>((DependencyObject?)(object)overlay, "Skip break"));
+			Pump();
+			var neckStarts = FindDescendants<Button>((DependencyObject)(object)page)
+				.Where(b => (((ContentControl)b).Content?.ToString() ?? "") == "Start now").ToList();
+			Click(neckStarts[1]);
+			Pump();
+			OverlayWindow strokeOverlay = Enumerable.FirstOrDefault<OverlayWindow>(Enumerable.OfType<OverlayWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
+			Assert.NotNull(strokeOverlay, "Stroke pose overlay should open");
+			Pump();
+			global::System.Threading.Thread.Sleep(250);
+			Pump();
+			Shot((FrameworkElement)(object)strokeOverlay, "overlay-lateral-neck");
+			Click(ByContent<Button>((DependencyObject?)(object)strokeOverlay, "Skip break"));
+			Pump();
+		});
 		object obj2 = CompilerCache.Delegate_15_1;
 		if (obj2 == null)
 		{

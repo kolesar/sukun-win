@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Run core tests
+        shell: pwsh
+        run: dotnet run --project tests/Sukun.Tests/Sukun.Tests.csproj -c Release
+
+      - name: Build self-contained installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./scripts/build-setup.ps1
+          if ($LASTEXITCODE -ne 0) { throw "build-setup.ps1 failed with $LASTEXITCODE" }
+
+      - name: Create updater manifest
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ github.ref_name }}'
+          $version = $tag.TrimStart('v')
+          $installer = Join-Path $PWD 'artifacts/SukunSetup.exe'
+          if (-not (Test-Path $installer)) { throw 'Installer was not produced.' }
+          $hash = (Get-FileHash -Algorithm SHA256 $installer).Hash
+          $size = (Get-Item $installer).Length
+          $manifest = [ordered]@{
+            version = $version
+            releaseNotes = "Sukun $version: rebuilt Lottie exercise animations for Windows."
+            releaseURL = "https://github.com/${{ github.repository }}/releases/tag/$tag"
+            downloadURL = "https://github.com/${{ github.repository }}/releases/download/$tag/SukunSetup.exe"
+            sha256 = $hash
+            fileSizeBytes = $size
+          }
+          $json = $manifest | ConvertTo-Json -Depth 3
+          [IO.File]::WriteAllText((Join-Path $PWD 'artifacts/latest.json'), $json, (New-Object Text.UTF8Encoding($false)))
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Sukun for Windows ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            artifacts/SukunSetup.exe
+            artifacts/latest.json

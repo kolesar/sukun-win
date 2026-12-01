@@ -36,7 +36,7 @@ Windows 11–styled WPF application.
 | **City search** — optional diacritics, all 118 BiH cities | **Selected** — official id, coordinates, refreshed Salah card |
 
 Automated UI-test captures (onboarding, HUDs, modals, light theme, RTL) live in
-[`docs/uitest/`](docs/uitest), together with the 45-step `uitest-report.txt`.
+[`docs/uitest/`](docs/uitest), together with the 46-step `uitest-report.txt`.
 
 ## Design and color
 
@@ -91,7 +91,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-setup.ps1
 # output: artifacts/SukunSetup.exe
 ```
 
-The same executable supports silent install/uninstall; see [`docs/installer.md`](docs/installer.md). City search: [`docs/city-search.md`](docs/city-search.md). Windows AI: [`docs/intelligence.md`](docs/intelligence.md). Calendar integration: [`docs/calendars.md`](docs/calendars.md). Animation pacing: [`docs/exercise-animation.md`](docs/exercise-animation.md). Dhikr language policy: [`docs/dhikr-localization.md`](docs/dhikr-localization.md). Vaktija cache/live verification: [`docs/prayer-times.md`](docs/prayer-times.md). Fixed seasonal/jamaat times: [`docs/custom-prayer-times.md`](docs/custom-prayer-times.md). Work rhythm and adaptive pacing: [`docs/work-rhythm.md`](docs/work-rhythm.md). Windows updater and release manifest: [`docs/updates.md`](docs/updates.md).
+The same executable supports silent install/uninstall; see [`docs/installer.md`](docs/installer.md). City search: [`docs/city-search.md`](docs/city-search.md). Windows AI: [`docs/intelligence.md`](docs/intelligence.md). Calendar integration: [`docs/calendars.md`](docs/calendars.md). Animation pacing: [`docs/exercise-animation.md`](docs/exercise-animation.md). Dhikr language policy: [`docs/dhikr-localization.md`](docs/dhikr-localization.md). Vaktija cache/live verification: [`docs/prayer-times.md`](docs/prayer-times.md). Fixed seasonal/jamaat times: [`docs/custom-prayer-times.md`](docs/custom-prayer-times.md). Work rhythm and adaptive pacing: [`docs/work-rhythm.md`](docs/work-rhythm.md). Windows updater and release manifest: [`docs/updates.md`](docs/updates.md). Release automation: [`docs/release.md`](docs/release.md).
 
 ## Quick start
 
@@ -201,7 +201,7 @@ dotnet run --project tests/Sukun.Tests
 # End-to-end smoke test: persistence, sensors, astronomy, coach, integrations
 Sukun.exe --selftest
 
-# 45-step scripted UI test: drives the real controls through their automation peers,
+# 46-step scripted UI test: drives the real controls through their automation peers,
 # asserts state after every interaction, and screenshots each step
 Sukun.exe --uitest .\uitest
 

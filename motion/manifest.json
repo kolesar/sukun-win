@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "exercises": {
+    "eye-20-20-20": { "file": "eye-20-20-20.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "chin-tucks": { "file": "chin-tucks.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "lateral-neck-tilt": { "file": "lateral-neck-tilt.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "scapular-retractions": { "file": "scapular-retractions.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "thoracic-chest-opener": { "file": "thoracic-chest-opener.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "wrist-median-glide": { "file": "wrist-median-glide.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "seated-thoracic-twist": { "file": "seated-thoracic-twist.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "standing-lumbar-extension": { "file": "standing-lumbar-extension.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "hip-flexor-lunge": { "file": "hip-flexor-lunge.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "seated-figure-four": { "file": "seated-figure-four.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "calf-raise-ankle-pump": { "file": "calf-raise-ankle-pump.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "standing-quad-stretch": { "file": "standing-quad-stretch.json", "loop": false, "reducedMotionFrame": 0.55 },
+    "circulation-walk": { "file": "circulation-walk.json", "loop": false, "reducedMotionFrame": 0.55 }
+  }
+}

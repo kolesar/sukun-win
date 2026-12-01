@@ -27,6 +27,7 @@ PASS  Snooze from the HUD closes it
 PASS  Eye-reset HUD preview uses the eye exercise
 PASS  Prayer HUD preview can mark the prayer prayed
 PASS  Region filter narrows the exercise library
+PASS  Chin Lottie asset renders in the real overlay
 PASS  All regions restores the full catalog
 PASS  Start now on an exercise card opens the overlay
 PASS  Prayer page lists today's five obligatory prayers
@@ -46,4 +47,4 @@ PASS  Urdu renders right-to-left
 PASS  German stays left-to-right and persists
 PASS  English restores left-to-right layout
 ------------------------------------------------------------------------
-Passed: 45   Failed: 0
+Passed: 46   Failed: 0

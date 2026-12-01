@@ -227,7 +227,7 @@ immediately instead of animating.
   - accent gradient endpoint checks;
   - type-ramp floor (12 px);
   - focus-ring presence and no `{x:Null}` focus visuals.
-- **45-step UI test**, including city search with diacritics, light/dark switch with persistence, Bosnian/Arabic/Urdu/German
+- **46-step UI test**, including city search with diacritics, light/dark switch with persistence, Bosnian/Arabic/Urdu/German
   switching, RTL, and screenshots of every major surface.
 - Screenshots: `docs/screenshots` and `docs/uitest`.
 

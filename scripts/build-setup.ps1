@@ -96,6 +96,15 @@ $runtimeConfig = @"
 Remove-Item (Join-Path $appSelfContained 'Sukun.deps.json') -Force -ErrorAction SilentlyContinue
 Get-ChildItem $appSelfContained -Filter '*.pdb' | Remove-Item -Force
 
+# The self-contained publish has no deps.json, so native assets must live beside the apphost.
+# Flatten the win-x64 runtime and drop the other platform copies from the installer.
+$nativeRoot = Join-Path $appSelfContained 'runtimes\win-x64\native'
+if (Test-Path $nativeRoot) {
+    Copy-Item (Join-Path $nativeRoot '*') $appSelfContained -Force
+}
+$runtimes = Join-Path $appSelfContained 'runtimes'
+if (Test-Path $runtimes) { Remove-Item $runtimes -Recurse -Force }
+
 if (-not $SkipPayloadTest) {
     Write-Host '==> Verifying the self-contained payload' -ForegroundColor Cyan
     $testData = Join-Path $artifacts 'payload-test-data'

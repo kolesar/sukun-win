@@ -75,7 +75,7 @@ offline and lets the astronomical fallback use the selected city.
 
 ## Verification
 
-The automated 45-step UI suite includes a deterministic three-catalog fixture and:
+The automated 46-step UI suite includes a deterministic three-catalog fixture and:
 
 - searches `siroki brijeg` → selects **Široki Brijeg**, asserts id 86, coordinates, time zone,
   `CityName`, `CountryName`, the refreshed `PrayerToday` label and the visible status text;

@@ -89,7 +89,7 @@
                         <Border Height="170" CornerRadius="12" Margin="0,0,0,10"
                                 Background="{DynamicResource Brush.CardSubtle}" ClipToBounds="True"
                                 Visibility="{Binding HasExerciseMotion, Converter={StaticResource BoolToVisibility}}">
-                            <controls:ExerciseAnimation ExerciseId="{Binding Exercise.Id}"
+                            <controls:ExerciseMotion ExerciseId="{Binding Exercise.Id}"
                                                         PhaseId="{Binding CurrentPhaseId}"
                                                         Progress="{Binding PhaseProgress}"
                                                         AutomationProperties.Name="{Binding PhaseHeadline}" />

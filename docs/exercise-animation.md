@@ -19,8 +19,14 @@
 
 ## What changed
 
-- Added `ExerciseAnimation`, a vector WPF control that draws a calm schematic figure and an animated
-  direction cue for:
+- **Windows 1.2.0** resolves all thirteen exercises from shared Lottie JSON under `motion/`, rendered
+  with `SkiaSharp.Skottie` through `ExerciseMotion` / `LottieExerciseAnimation`.
+- `ExerciseAnimation` remains the native fallback for a missing or unreadable asset.
+- Twelve clinical stretches and the 20-20-20 eye reset each have a hand-authored 4-second loop with a
+  dotted movement path, a warm direction arrow, and a reduced-motion frame.
+- The asset set is documented by `motion/manifest.json`; the app uses the exercise id as the file
+  key, so adding a new exercise does not require a renderer change.
+- The original fallback control still draws a calm schematic figure and an animated direction cue for:
   - eye gaze / blink / brow softening;
   - chin glide and lateral neck tilt;
   - scapular retraction and chest opening;
@@ -44,4 +50,4 @@
 - Reduced motion and high-contrast palettes are respected.
 - Pacing is authored in the exercise library (single source of truth), not hard-coded in the view.
 
-![Guided chin-tuck animation with phase countdown](screenshots/exercise-animation.png)
+![Guided exercise animation with phase countdown](screenshots/exercise-animation.png)

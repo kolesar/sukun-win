@@ -132,7 +132,7 @@ No NuGet packages, network access, or Visual Studio are required. The output is
 
 - Silent install to a temp directory, then `Sukun.exe --selftest` with `PATH` stripped and
   `DOTNET_ROOT` empty: **passed** (proves the app is truly self-contained).
-- Installed build `--uitest`: **45/45 passed**.
+- Installed build `--uitest`: **46/46 passed**.
 - Uninstall script removes the app, shortcuts, and HKCU entry while preserving data: **passed**.
 - Wizard pages rendered and inspected in English, Bosnian, German, and Arabic (RTL).
 - `docs/uitest` covers app UI; installer captures live in
