@@ -53,11 +53,10 @@ jobs:
           $tag = '${{ github.ref_name }}'
           $version = $tag.TrimStart('v')
           $root = $env:GITHUB_WORKSPACE
-          $installer = Join-Path $root 'artifacts\SukunSetup.exe'
-          if (-not (Test-Path $installer)) {
-            Get-ChildItem -Path $root -Recurse -Filter SukunSetup.exe -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "found: $($_.FullName)" }
-            throw "Installer was not produced at $installer"
-          }
+          $installer = Get-ChildItem -Path $root -Recurse -Filter SukunSetup.exe -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $installer -or -not (Test-Path $installer)) { throw "Installer was not produced under $root" }
+          Write-Host "Using installer: $installer"
           $hash = (Get-FileHash -Algorithm SHA256 $installer).Hash
           $size = (Get-Item $installer).Length
           $manifest = [ordered]@{
@@ -69,7 +68,8 @@ jobs:
             fileSizeBytes = $size
           }
           $json = $manifest | ConvertTo-Json -Depth 3
-          [IO.File]::WriteAllText((Join-Path $root 'artifacts\latest.json'), $json, (New-Object Text.UTF8Encoding($false)))
+          $manifestPath = Join-Path (Split-Path -Parent $installer) 'latest.json'
+          [IO.File]::WriteAllText($manifestPath, $json, (New-Object Text.UTF8Encoding($false)))
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
