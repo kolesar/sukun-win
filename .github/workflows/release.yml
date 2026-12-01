@@ -20,6 +20,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Install .NET Framework developer pack
+        shell: pwsh
+        run: choco install netfx-4.8-devpack -y --no-progress
       - name: Build self-contained installer
         shell: pwsh
         run: |
