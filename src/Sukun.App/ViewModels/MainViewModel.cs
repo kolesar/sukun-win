@@ -209,7 +209,18 @@ public sealed class MainViewModel : ObservableObject
     public double MediumBoutsRatio { get; private set; }
     public double LongBoutsRatio { get; private set; }
 
-    public string AppVersion => T("app.version");
+    public string AppVersion
+    {
+        get
+        {
+            var version = typeof(MainViewModel).Assembly.GetName().Version;
+            var display = version is null
+                ? string.Empty
+                : $"{version.Major}.{version.Minor}.{version.Build}";
+            // Keep the localized product label, but never let its embedded version go stale.
+            return System.Text.RegularExpressions.Regex.Replace(T("app.version"), @"\d+\.\d+\.\d+", display);
+        }
+    }
 
     private static string T(string key, params object?[] args) => Loc.T(key, args);
     public AppHost Host => _host;
