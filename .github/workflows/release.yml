@@ -24,7 +24,7 @@ jobs:
         shell: pwsh
         run: choco install netfx-4.8-devpack -y --no-progress
       - name: Build self-contained installer
-        shell: pwsh
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           & ./scripts/build-setup.ps1
