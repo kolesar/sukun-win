@@ -54,6 +54,10 @@ function Reset-Directory([string]$path) {
     New-Item -ItemType Directory -Force -Path $path | Out-Null
 }
 
+Write-Host '==> Restoring Windows app packages' -ForegroundColor Cyan
+& $dotnet restore (Join-Path $windowsRoot 'src\Sukun.App\Sukun.App.csproj') -nologo -v q
+if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
+
 Write-Host '==> Publishing Sukun (framework-dependent staging)' -ForegroundColor Cyan
 Reset-Directory $appPublish
 & $dotnet publish (Join-Path $windowsRoot 'src\Sukun.App\Sukun.App.csproj') -c Release -o $appPublish --no-restore -nologo -v q -m:1 -nodeReuse:false
