@@ -63,14 +63,15 @@ Write-Host '==> Assembling a self-contained app from the local .NET runtime' -Fo
 Reset-Directory $appSelfContained
 Copy-Item (Join-Path $appPublish '*') $appSelfContained -Recurse -Force
 
-$sharedRoot = Join-Path $repoRoot '.tools\dotnet\shared'
+$dotnetRoot = Split-Path -Parent $dotnet
+$sharedRoot = Join-Path $dotnetRoot 'shared'
 $netCore = Get-ChildItem (Join-Path $sharedRoot 'Microsoft.NETCore.App') -Directory |
     Sort-Object { [version]$_.Name } | Select-Object -Last 1
 $desktop = Get-ChildItem (Join-Path $sharedRoot 'Microsoft.WindowsDesktop.App') -Directory |
     Sort-Object { [version]$_.Name } | Select-Object -Last 1
-$hostFxr = Get-ChildItem (Join-Path $repoRoot '.tools\dotnet\host\fxr') -Directory |
+$hostFxr = Get-ChildItem (Join-Path $dotnetRoot 'host\fxr') -Directory |
     Sort-Object { [version]$_.Name } | Select-Object -Last 1
-if (-not $netCore -or -not $desktop -or -not $hostFxr) { throw 'Could not find the .NET 8 runtime in .tools.' }
+if (-not $netCore -or -not $desktop -or -not $hostFxr) { throw 'Could not find the .NET 8 runtime.' }
 
 Copy-Item (Join-Path $netCore.FullName '*') $appSelfContained -Recurse -Force
 Copy-Item (Join-Path $desktop.FullName '*') $appSelfContained -Recurse -Force
