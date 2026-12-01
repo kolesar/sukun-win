@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -37,8 +37,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $tag = '${{ github.ref_name }}'
           $version = $tag.TrimStart('v')
-          $installer = Join-Path $PWD 'artifacts/SukunSetup.exe'
-          if (-not (Test-Path $installer)) { throw 'Installer was not produced.' }
+          $root = $env:GITHUB_WORKSPACE
+          $installer = Join-Path $root 'artifacts\SukunSetup.exe'
+          if (-not (Test-Path $installer)) {
+            Get-ChildItem -Path $root -Recurse -Filter SukunSetup.exe -ErrorAction SilentlyContinue | ForEach-Object { Write-Host "found: $($_.FullName)" }
+            throw "Installer was not produced at $installer"
+          }
           $hash = (Get-FileHash -Algorithm SHA256 $installer).Hash
           $size = (Get-Item $installer).Length
           $manifest = [ordered]@{
@@ -50,7 +54,7 @@ jobs:
             fileSizeBytes = $size
           }
           $json = $manifest | ConvertTo-Json -Depth 3
-          [IO.File]::WriteAllText((Join-Path $PWD 'artifacts/latest.json'), $json, (New-Object Text.UTF8Encoding($false)))
+          [IO.File]::WriteAllText((Join-Path $root 'artifacts\latest.json'), $json, (New-Object Text.UTF8Encoding($false)))
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
