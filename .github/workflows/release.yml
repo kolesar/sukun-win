@@ -46,37 +46,10 @@ jobs:
               body
             });
 
-      - name: Create updater manifest
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $tag = '${{ github.ref_name }}'
-          $version = $tag.TrimStart('v')
-          $root = $env:GITHUB_WORKSPACE
-          $installer = Get-ChildItem -Path $root -Recurse -Filter SukunSetup.exe -ErrorAction SilentlyContinue |
-            Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
-          if (-not $installer -or -not (Test-Path $installer)) { throw "Installer was not produced under $root" }
-          Write-Host "Using installer: $installer"
-          $hash = (Get-FileHash -Algorithm SHA256 $installer).Hash
-          $size = (Get-Item $installer).Length
-          $manifest = [ordered]@{
-            version = $version
-            releaseNotes = "Sukun $version: rebuilt Lottie exercise animations for Windows."
-            releaseURL = "https://github.com/${{ github.repository }}/releases/tag/$tag"
-            downloadURL = "https://github.com/${{ github.repository }}/releases/download/$tag/SukunSetup.exe"
-            sha256 = $hash
-            fileSizeBytes = $size
-          }
-          $json = $manifest | ConvertTo-Json -Depth 3
-          $manifestPath = Join-Path (Split-Path -Parent $installer) 'latest.json'
-          [IO.File]::WriteAllText($manifestPath, $json, (New-Object Text.UTF8Encoding($false)))
-
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: Sukun for Windows ${{ github.ref_name }}
           generate_release_notes: true
-          files: |
-            artifacts/SukunSetup.exe
-            artifacts/latest.json
+          files: artifacts/SukunSetup.exe
