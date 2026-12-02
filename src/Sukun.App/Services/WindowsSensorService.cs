@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text;
 using Microsoft.Win32;
 using Sukun.Core;
@@ -288,9 +288,12 @@ public sealed class WindowsSensorService : IDisposable
                 return (false, false);
             }
 
+            // QUNS_BUSY is also returned for ordinary busy/interactive states (and was observed
+            // while a normal full-screen editor was focused). Treating it as a presentation
+            // guard suppressed every stretch nudge. Only real D3D full-screen/presentation modes
+            // block the HUD; foreground full-screen app detection is handled separately.
             var presentation = state is NativeMethods.QUERY_USER_NOTIFICATION_STATE.QUNS_RUNNING_D3D_FULL_SCREEN
-                or NativeMethods.QUERY_USER_NOTIFICATION_STATE.QUNS_PRESENTATION_MODE
-                or NativeMethods.QUERY_USER_NOTIFICATION_STATE.QUNS_BUSY;
+                or NativeMethods.QUERY_USER_NOTIFICATION_STATE.QUNS_PRESENTATION_MODE;
 
             var focus = state == NativeMethods.QUERY_USER_NOTIFICATION_STATE.QUNS_QUIET_TIME
                         || ToastsDisabled();

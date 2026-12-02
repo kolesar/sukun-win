@@ -19,7 +19,7 @@
 
 ## What changed
 
-- **Windows 1.2.0** resolves all thirteen exercises from shared Lottie JSON under `motion/`, rendered
+- **Windows 1.2.1** resolves all thirteen exercises from shared Lottie JSON under `motion/`, rendered
   with `SkiaSharp.Skottie` through `ExerciseMotion` / `LottieExerciseAnimation`.
 - `ExerciseAnimation` remains the native fallback for a missing or unreadable asset.
 - Twelve clinical stretches and the 20-20-20 eye reset each have a hand-authored 4-second loop with a

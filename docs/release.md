@@ -1,4 +1,4 @@
-# Windows release process
+﻿# Windows release process
 
 Sukun for Windows uses a tag-driven GitHub Actions release.
 
@@ -14,7 +14,7 @@ Sukun for Windows uses a tag-driven GitHub Actions release.
 4. Commit and push `main`.
 5. Create and push a matching tag:
    ```powershell
-   git tag v1.2.0
+   git tag v1.2.1
    git push origin main --tags
    ```
 
