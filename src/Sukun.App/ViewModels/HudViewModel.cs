@@ -28,4 +28,6 @@ public sealed class HudViewModel : ObservableObject
     public string SafetyCue => ContentText.SafetyCue(Request.Exercise);
     public string StartLabel => Loc.T(Request.IsEyeReset ? "common.doItNow" : "common.startNow");
     public bool IsEyeReset => Request.IsEyeReset;
+    public string CompactLabel => RegionText.Split('·')[0].Trim();
+    public string CompactAutomationName => $"{Eyebrow}, {Title}";
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -420,6 +420,13 @@ public static class UiTest
 			Assert.True(((UIElement)hudWindow).IsVisible, "HUD should be visible");
 			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "HUD should offer Start now");
 			Shot((FrameworkElement)(object)hudWindow, "hud-stretch-preview");
+			Click(UiTest.ById<Button>((DependencyObject)(object)hudWindow, "HudCollapse"));
+			Pump();
+			Assert.NotNull(UiTest.ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"), "collapsed HUD should expose an ambient token");
+			Shot((FrameworkElement)(object)hudWindow, "hud-stretch-collapsed");
+			Click(UiTest.ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"));
+			Pump();
+			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "expanded HUD should restore actions");
 		}
 
 		internal double RunSoundAndHudScenario_Delegate_145(ScrollViewer s)
@@ -480,6 +487,12 @@ public static class UiTest
 			Assert.True(((UIElement)prayerHudWindow).IsVisible);
 			int count = ((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count;
 			Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-preview");
+			Click(UiTest.ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCollapse"));
+			Pump();
+			Assert.NotNull(UiTest.ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"), "collapsed prayer HUD should expose an ambient token");
+			Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-collapsed");
+			Click(UiTest.ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"));
+			Pump();
 			Click(UiTest.ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark prayed"));
 			Wait(400);
 			Assert.True(((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count > count, "marking a prayer should record completion");
@@ -1635,6 +1648,13 @@ public static class UiTest
 				Assert.True(((UIElement)hudWindow).IsVisible, "HUD should be visible");
 				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "HUD should offer Start now");
 				Shot((FrameworkElement)(object)hudWindow, "hud-stretch-preview");
+				Click(ById<Button>((DependencyObject)(object)hudWindow, "HudCollapse"));
+				Pump();
+				Assert.NotNull(ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"), "collapsed HUD should expose an ambient token");
+				Shot((FrameworkElement)(object)hudWindow, "hud-stretch-collapsed");
+				Click(ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"));
+				Pump();
+				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "expanded HUD should restore actions");
 			};
 			CompilerCache.Delegate_14_0 = val;
 			obj = (object)val;
@@ -1709,6 +1729,12 @@ public static class UiTest
 				Assert.True(((UIElement)prayerHudWindow).IsVisible);
 				int count = ((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count;
 				Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-preview");
+				Click(ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCollapse"));
+				Pump();
+				Assert.NotNull(ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"), "collapsed prayer HUD should expose an ambient token");
+				Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-collapsed");
+				Click(ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"));
+				Pump();
 				Click(ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark prayed"));
 				Wait(400);
 				Assert.True(((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count > count, "marking a prayer should record completion");

@@ -14,6 +14,7 @@ public partial class HudWindow : Window
         InitializeComponent();
         _manager = manager;
         DataContext = viewModel;
+        Frame.ExpandedChanged += (_, _) => ApplyWidth();
     }
 
     protected override void OnSourceInitialized(EventArgs e)
@@ -63,7 +64,16 @@ public partial class HudWindow : Window
 
     private void OnSkipClick(object sender, RoutedEventArgs e) => _manager.SkipPendingBreak();
 
+    private void OnCollapseClick(object sender, RoutedEventArgs e) => Frame.Collapse();
+
     private void OnDismissClick(object sender, RoutedEventArgs e) => _manager.DismissBreakHud();
+
+    private void ApplyWidth()
+    {
+        Width = Frame.IsExpanded ? 430 : 100;
+        UpdateLayout();
+        _manager.RepositionBreakHud();
+    }
 
     private void OnSwapClick(object sender, RoutedEventArgs e) => _manager.SwapExercise();
 }

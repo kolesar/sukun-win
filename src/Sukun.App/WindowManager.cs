@@ -291,6 +291,16 @@ public sealed class WindowManager : IAppShell, IDisposable
         timer.Start();
     }
 
+    public void RepositionBreakHud()
+    {
+        if (_hud is null) return;
+        PositionBottomRight(_hud, 12, _prayerHud is { IsVisible: true } ? _prayerHud.ActualHeight + 24 : 0);
+    }
+
+    public void RepositionPrayerHud()
+    {
+        if (_prayerHud is { IsVisible: true }) PositionBottomRight(_prayerHud, 12);
+    }
     public void ShowOverlay(BreakRequest request)
     {
         HideBreakHud();

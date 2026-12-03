@@ -1,6 +1,6 @@
 ﻿# Windows GitHub Releases updater
 
-Sukun for Windows 1.2.1 ships the rebuilt Lottie exercise set and the calm, opt-out GitHub Releases updater. It is deliberately different
+Sukun for Windows 1.3.0 ships the rebuilt Lottie exercise set and the calm, opt-out GitHub Releases updater. It is deliberately different
 from the macOS `.app` updater: Windows downloads the existing self-contained `SukunSetup.exe` and
 hands it to the per-user installer.
 
@@ -32,10 +32,10 @@ At release time `scripts/build-setup.ps1` produces the installer; the release pr
 
 ```json
 {
-  "version": "1.2.1",
+  "version": "1.3.0",
   "releaseNotes": "...",
-  "releaseURL": "https://github.com/kolesar/sukun-win/releases/tag/v1.2.1",
-  "downloadURL": "https://github.com/kolesar/sukun-win/releases/download/v1.2.1/SukunSetup.exe",
+  "releaseURL": "https://github.com/kolesar/sukun-win/releases/tag/v1.3.0",
+  "downloadURL": "https://github.com/kolesar/sukun-win/releases/download/v1.3.0/SukunSetup.exe",
   "sha256": "...",
   "fileSizeBytes": 72008192
 }

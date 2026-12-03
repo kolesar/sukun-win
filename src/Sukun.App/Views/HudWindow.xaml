@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:loc="clr-namespace:Sukun.App.Localization"
         xmlns:ui="clr-namespace:Sukun.App.UI"
+        xmlns:controls="clr-namespace:Sukun.App.Controls"
         Title="{loc:Tr window.break}"
         Width="430"
         SizeToContent="Height"
@@ -19,7 +20,14 @@
         <ui:NullOrEmptyToVisibilityConverter x:Key="TextToVisibility" />
     </Window.Resources>
 
-    <Grid Margin="18">
+    <controls:HudFrame x:Name="Frame" Margin="18"
+                       AccentBrush="{DynamicResource Brush.Accent}"
+                       CompactBackground="{DynamicResource Brush.AccentSoft}"
+                       CompactGlyph="{Binding Emoji}"
+                       CompactGlyphFontFamily="Segoe UI Emoji"
+                       CompactLabel="{Binding CompactLabel}"
+                       CompactAutomationName="{Binding CompactAutomationName}">
+        <controls:HudFrame.ExpandedContent>
         <Border CornerRadius="8"
                 Background="{DynamicResource Brush.Glass}"
                 BorderBrush="{DynamicResource Brush.GlassBorder}"
@@ -34,6 +42,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <Border Width="42" Height="42" CornerRadius="8"
@@ -47,7 +56,11 @@
                         <TextBlock Text="{Binding Title}" Style="{StaticResource Text.H2}" Margin="0,2,0,0" />
                     </StackPanel>
 
-                    <Button Grid.Column="2" Style="{StaticResource Button.Icon}" Click="OnDismissClick"
+                    <Button Grid.Column="2" Style="{StaticResource Button.Icon}" Click="OnCollapseClick" ToolTip="Collapse reminder" AutomationProperties.AutomationId="HudCollapse"
+                            AutomationProperties.Name="Collapse stretch reminder">
+                        <TextBlock Text="&#xE70E;" FontFamily="{StaticResource Font.Icons}" FontSize="12" />
+                    </Button>
+                    <Button Grid.Column="3" Style="{StaticResource Button.Icon}" Click="OnDismissClick"
                             AutomationProperties.Name="Dismiss reminder" ToolTip="{loc:Tr hud.notNow}">
                         <TextBlock Text="&#xE711;" FontFamily="{StaticResource Font.Icons}" FontSize="12" />
                     </Button>
@@ -81,5 +94,6 @@
                 </Grid>
             </StackPanel>
         </Border>
-    </Grid>
+        </controls:HudFrame.ExpandedContent>
+    </controls:HudFrame>
 </Window>

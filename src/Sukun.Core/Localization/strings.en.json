@@ -1,7 +1,7 @@
 {
     "app.name":  "Sukun",
     "app.tagline":  "سكون · calm stillness",
-    "app.version":  "Sukun for Windows 1.2.1",
+    "app.version":  "Sukun for Windows 1.3.0",
     "app.trayTooltip":  "Sukun — calm, evidence-based breaks",
     "window.onboarding":  "Welcome to Sukun",
     "window.ics":  "Calendar subscription",
