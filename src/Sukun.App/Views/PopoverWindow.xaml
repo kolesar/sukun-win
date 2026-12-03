@@ -146,13 +146,13 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Content="{loc:Tr popover.minutes5}" Style="{StaticResource Button.Ghost}"
+                    <Button Grid.Column="0" AutomationProperties.AutomationId="Snooze5Button" Content="{loc:Tr popover.in5}" Style="{StaticResource Button.Ghost}"
                             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
                             Command="{Binding Snooze5Command}" Margin="0,0,4,0" />
-                    <Button Grid.Column="1" Content="{loc:Tr popover.minutes15}" Style="{StaticResource Button.Ghost}"
+                    <Button Grid.Column="1" x:Name="Snooze15Button" AutomationProperties.AutomationId="Snooze15Button" Content="{loc:Tr popover.in15}" Style="{StaticResource Button.Ghost}"
                             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
                             Command="{Binding Snooze15Command}" Margin="4,0,4,0" />
-                    <Button Grid.Column="2" Content="{loc:Tr common.skip}" Style="{StaticResource Button.Ghost}"
+                    <Button Grid.Column="2" AutomationProperties.AutomationId="SkipBreakButton" Content="{loc:Tr popover.skipBreak}" Style="{StaticResource Button.Ghost}"
                             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
                             Command="{Binding SkipCommand}" Margin="4,0,0,0" />
                 </Grid>

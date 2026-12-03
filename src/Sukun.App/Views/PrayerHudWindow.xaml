@@ -86,20 +86,21 @@
                                       TrackBrush="{DynamicResource Brush.ChartTrack}"
                                       ProgressBrush="{DynamicResource Brush.Warm}" />
 
-                <Grid Margin="0,14,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" Content="{loc:Tr popover.markPrayed}" Style="{StaticResource Button.Warm}"
-                            Height="38" Click="OnMarkPrayedClick" />
-                    <Button Grid.Column="1" Content="{loc:Tr prayerHud.pause15}" Style="{StaticResource Button.Ghost}"
-                            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
-                            Margin="8,0,0,0" Padding="11,6" Click="OnSnoozeClick" />
-                    <Button Grid.Column="2" Content="{loc:Tr common.dismiss}" Style="{StaticResource Button.Ghost}"
-                            Margin="4,0,0,0" Padding="10,6" Click="OnDismissClick" />
-                </Grid>
+                <StackPanel Margin="0,14,0,0">
+                    <Button Content="{loc:Tr hud.markPrayed}" Style="{StaticResource Button.Warm}"
+                            Height="44" Click="OnMarkPrayedClick" />
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="{loc:Tr hud.remind15}" Style="{StaticResource Button.Ghost}"
+                                BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1"
+                                Height="44" Padding="8,6" Click="OnSnoozeClick" />
+                        <Button Grid.Column="1" Content="{loc:Tr hud.dismissReminder}" Style="{StaticResource Button.Ghost}"
+                                Height="44" Margin="8,0,0,0" Padding="8,6" Click="OnDismissClick" />
+                    </Grid>
+                </StackPanel>
             </StackPanel>
         </Border>
         </controls:HudFrame.ExpandedContent>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -229,7 +229,7 @@ public static class UiTest
 			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			Click(UiTest.ByContent<Button>((DependencyObject?)(object)_popover, "15 min") ?? throw new InvalidOperationException("snooze missing"));
+			Click(ById<Button>((DependencyObject?)(object)_popover, "Snooze15Button") ?? throw new InvalidOperationException("snooze missing"));
 			global::System.DateTime? snoozedUntil = _host.Engine.SnoozedUntil;
 			Assert.NotNull(snoozedUntil);
 			TimeSpan val = snoozedUntil.Value - global::System.DateTime.Now;
@@ -418,7 +418,7 @@ public static class UiTest
 			HudWindow hudWindow = Enumerable.FirstOrDefault<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
 			Assert.NotNull(hudWindow);
 			Assert.True(((UIElement)hudWindow).IsVisible, "HUD should be visible");
-			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "HUD should offer Start now");
+			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start stretch") != null, "HUD should offer Start now");
 			Shot((FrameworkElement)(object)hudWindow, "hud-stretch-preview");
 			Click(UiTest.ById<Button>((DependencyObject)(object)hudWindow, "HudCollapse"));
 			Pump();
@@ -426,7 +426,7 @@ public static class UiTest
 			Shot((FrameworkElement)(object)hudWindow, "hud-stretch-collapsed");
 			Click(UiTest.ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"));
 			Pump();
-			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "expanded HUD should restore actions");
+			Assert.True(UiTest.ByContent<Button>((DependencyObject?)(object)hudWindow, "Start stretch") != null, "expanded HUD should restore actions");
 		}
 
 		internal double RunSoundAndHudScenario_Delegate_145(ScrollViewer s)
@@ -436,7 +436,7 @@ public static class UiTest
 
 		internal void RunSoundAndHudScenario_Delegate_141()
 		{
-			Click(UiTest.ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Start now"));
+			Click(UiTest.ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Start stretch"));
 			Pump();
 			OverlayWindow overlayWindow = Enumerable.FirstOrDefault<OverlayWindow>(Enumerable.OfType<OverlayWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
 			Assert.NotNull(overlayWindow);
@@ -452,7 +452,7 @@ public static class UiTest
 			object content = _dashboard.PageHost.Content;
 			Click(UiTest.ById<Button>((DependencyObject?)((content is DependencyObject) ? content : null), "PreviewStretchHud"));
 			Pump();
-			Click(UiTest.ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "5 min"));
+			Click(UiTest.ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Remind me in 5 min"));
 			Wait(400);
 			Assert.False(Enumerable.Any<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows), (Func<HudWindow, bool>)((HudWindow w) => ((UIElement)w).IsVisible)), "HUD should be gone after snoozing");
 		}
@@ -493,7 +493,7 @@ public static class UiTest
 			Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-collapsed");
 			Click(UiTest.ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"));
 			Pump();
-			Click(UiTest.ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark prayed"));
+			Click(UiTest.ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark as prayed"));
 			Wait(400);
 			Assert.True(((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count > count, "marking a prayer should record completion");
 			Assert.False(Enumerable.Any<PrayerHudWindow>(Enumerable.OfType<PrayerHudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows), (Func<PrayerHudWindow, bool>)((PrayerHudWindow w) => ((UIElement)w).IsVisible)), "prayer HUD should close after marking");
@@ -1347,7 +1347,7 @@ public static class UiTest
 				//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-				Click(ByContent<Button>((DependencyObject?)(object)_popover, "15 min") ?? throw new InvalidOperationException("snooze missing"));
+				Click(ById<Button>((DependencyObject?)(object)_popover, "Snooze15Button") ?? throw new InvalidOperationException("snooze missing"));
 				global::System.DateTime? snoozedUntil = _host.Engine.SnoozedUntil;
 				Assert.NotNull(snoozedUntil);
 				TimeSpan val10 = snoozedUntil.Value - global::System.DateTime.Now;
@@ -1646,7 +1646,7 @@ public static class UiTest
 				HudWindow hudWindow = Enumerable.FirstOrDefault<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
 				Assert.NotNull(hudWindow);
 				Assert.True(((UIElement)hudWindow).IsVisible, "HUD should be visible");
-				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "HUD should offer Start now");
+				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start stretch") != null, "HUD should offer Start now");
 				Shot((FrameworkElement)(object)hudWindow, "hud-stretch-preview");
 				Click(ById<Button>((DependencyObject)(object)hudWindow, "HudCollapse"));
 				Pump();
@@ -1654,7 +1654,7 @@ public static class UiTest
 				Shot((FrameworkElement)(object)hudWindow, "hud-stretch-collapsed");
 				Click(ById<Button>((DependencyObject)(object)hudWindow, "HudCompact"));
 				Pump();
-				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start now") != null, "expanded HUD should restore actions");
+				Assert.True(ByContent<Button>((DependencyObject?)(object)hudWindow, "Start stretch") != null, "expanded HUD should restore actions");
 			};
 			CompilerCache.Delegate_14_0 = val;
 			obj = (object)val;
@@ -1665,7 +1665,7 @@ public static class UiTest
 		{
 			Action val2 = delegate
 			{
-				Click(ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Start now"));
+				Click(ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Start stretch"));
 				Pump();
 				OverlayWindow overlayWindow = Enumerable.FirstOrDefault<OverlayWindow>(Enumerable.OfType<OverlayWindow>((global::System.Collections.IEnumerable)Application.Current.Windows));
 				Assert.NotNull(overlayWindow);
@@ -1687,7 +1687,7 @@ public static class UiTest
 				object content = _dashboard.PageHost.Content;
 				Click(ById<Button>((DependencyObject?)((content is DependencyObject) ? content : null), "PreviewStretchHud"));
 				Pump();
-				Click(ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "5 min"));
+				Click(ByContent<Button>((DependencyObject?)(object)Enumerable.First<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows)), "Remind me in 5 min"));
 				Wait(400);
 				Assert.False(Enumerable.Any<HudWindow>(Enumerable.OfType<HudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows), (Func<HudWindow, bool>)((HudWindow w) => ((UIElement)w).IsVisible)), "HUD should be gone after snoozing");
 			};
@@ -1735,7 +1735,7 @@ public static class UiTest
 				Shot((FrameworkElement)(object)prayerHudWindow, "hud-prayer-collapsed");
 				Click(ById<Button>((DependencyObject)(object)prayerHudWindow, "HudCompact"));
 				Pump();
-				Click(ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark prayed"));
+				Click(ByContent<Button>((DependencyObject?)(object)prayerHudWindow, "Mark as prayed"));
 				Wait(400);
 				Assert.True(((global::System.Collections.Generic.IReadOnlyCollection<PrayerName>)_host.PrayerEngine.CompletedPrayersToday).Count > count, "marking a prayer should record completion");
 				Assert.False(Enumerable.Any<PrayerHudWindow>(Enumerable.OfType<PrayerHudWindow>((global::System.Collections.IEnumerable)Application.Current.Windows), (Func<PrayerHudWindow, bool>)((PrayerHudWindow w) => ((UIElement)w).IsVisible)), "prayer HUD should close after marking");

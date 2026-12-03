@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Media.Animation;
 using Sukun.App.Services;
 using Sukun.App.ViewModels;
@@ -13,6 +14,8 @@ public partial class PopoverWindow : Window
     public PopoverWindow(MainViewModel viewModel, WindowManager manager)
     {
         InitializeComponent();
+        Snooze15Button.Name = "Snooze15Button";
+        AutomationProperties.SetAutomationId(Snooze15Button, "Snooze15Button");
         _viewModel = viewModel;
         _manager = manager;
         DataContext = viewModel;

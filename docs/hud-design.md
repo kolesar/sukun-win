@@ -1,4 +1,4 @@
-# HUD design: ambient token and expanded card
+﻿# HUD design: ambient token and expanded card
 
 Sukun uses a two-state HUD instead of a permanently large notification card:
 
@@ -17,8 +17,8 @@ the way.
 | Click the ambient token | Expands the card |
 | Click the collapse chevron | Returns to the ambient token |
 | Click outside / change focus | No implicit dismissal |
-| `Mark prayed` / `Start now` | Performs the primary action |
-| `Pause` / `Dismiss` | Explicit secondary actions, expanded state only |
+| `Mark as prayed` / `Start stretch` | Performs the primary action |
+| `Remind me in 15 min` / `Dismiss reminder` | Explicit secondary actions, expanded state only |
 | Reduced motion | State changes without slide/fade animation |
 
 The compact token carries the full accessible name (prayer name + time, or exercise region +

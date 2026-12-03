@@ -26,7 +26,7 @@ public sealed class HudViewModel : ObservableObject
     public string RegionText => Loc.T("hud.regionDuration",
         Request.Exercise.BodyRegion.DisplayName(), Request.Exercise.DurationSeconds);
     public string SafetyCue => ContentText.SafetyCue(Request.Exercise);
-    public string StartLabel => Loc.T(Request.IsEyeReset ? "common.doItNow" : "common.startNow");
+    public string StartLabel => Loc.T(Request.IsEyeReset ? "common.doItNow" : "hud.startStretch");
     public bool IsEyeReset => Request.IsEyeReset;
     public string CompactLabel => RegionText.Split('·')[0].Trim();
     public string CompactAutomationName => $"{Eyebrow}, {Title}";
